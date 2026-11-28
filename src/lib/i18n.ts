@@ -68,7 +68,7 @@ const en = {
     almaTitle: "Give our dancers their wings",
     almaBody: "Every skirt that spins on stage took hours of sewing, saving, and love. Your gift helps Alma Latina grow: costumes, dance shoes, travel to perform, and workshops that bring new dancers in. Your gift and every booking also help us fund a stipend for each dancer at every event, starting small and growing over time. And because Alma Latina raises funds for the Hispanic Society of Kamloops, every dollar keeps working for the whole community.",
     almaCta: "Support the dancers",
-    almaNote: "Approximate costs, November 2026 (CAD, before shipping and tax). A gift helps cover that part; it does not guarantee a complete piece. The Zeffy donation link is still being set up.",
+    almaNote: "Approximate costs, November 2026 (CAD, before shipping and tax). A gift helps cover that part; it does not guarantee a complete piece.",
     almaGoal: "Goal: fully outfit one dancer for the stage, about $550–$900. Every gift gets her closer.",
   },
   volunteer: {
@@ -475,7 +475,7 @@ const es: Dict = {
     almaTitle: "Dale alas a nuestras bailarinas",
     almaBody: "Cada falda que gira en el escenario lleva horas de costura, ahorro y cariño. Tu donativo ayuda a que Alma Latina crezca: vestuarios, zapatos de baile, traslados para presentarse y talleres que traen a nuevos bailarines. Tu donativo y cada contratación también ayudan a financiar un pago por evento para cada bailarín o bailarina, simbólico al inicio y creciente con el tiempo. Y como Alma Latina reúne fondos para la Sociedad Hispana de Kamloops, cada dólar sigue trabajando para toda la comunidad.",
     almaCta: "Apoya al grupo de baile",
-    almaNote: "Costos aproximados, noviembre de 2026 (CAD, antes de envío e impuestos). Un donativo ayuda a cubrir esa parte; no garantiza una pieza completa. El enlace de donación en Zeffy todavía se está preparando.",
+    almaNote: "Costos aproximados, noviembre de 2026 (CAD, antes de envío e impuestos). Un donativo ayuda a cubrir esa parte; no garantiza una pieza completa.",
     almaGoal: "Meta: vestir a una bailarina completa para el escenario, unos $550–$900. Cada donativo la acerca a esa meta.",
   },
   volunteer: {

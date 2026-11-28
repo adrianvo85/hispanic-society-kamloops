@@ -79,6 +79,7 @@
   --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
   --max: 72rem;
   --wide: 90rem;
+  --prose: 54rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-h: 6.8rem;
 }
@@ -122,8 +123,8 @@ button, input, select, textarea { font: inherit; }
 .section-alt .eyebrow,
 .page-hero-light .eyebrow { color: var(--accent-text-light); }
 
-.lede { font-size: 1.85rem; line-height: 1.45; max-width: 42rem; color: var(--muted); }
-.note { font-size: 1.4rem; color: var(--muted); max-width: 44rem; }
+.lede { font-size: 1.85rem; line-height: 1.45; max-width: var(--prose); color: var(--muted); }
+.note { font-size: 1.4rem; color: var(--muted); max-width: var(--prose); }
 .note a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Buttons — OceanX-like pills, accent dot on primary donate */
@@ -560,14 +561,16 @@ html.no-motion .btn-donate { animation: none; }
 .section-dark { background: var(--bg); color: var(--white); }
 .section-alt { background: var(--paper-2); color: var(--ink); }
 .section-head { margin-bottom: 3.2rem; }
-.section-head h2, .page-hero h1 {
+.section-head h2, .page-hero h1, .section-title {
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: clamp(3.4rem, 5vw, 6.2rem);
   letter-spacing: -0.03em;
   line-height: 1.05;
   margin: 0.6rem 0 1.2rem;
-  max-width: 16ch;
+  max-width: var(--prose);
+  text-align: left;
+  text-wrap: balance;
 }
 .page-hero { padding: 12rem 0 4rem; background: var(--bg); color: var(--white); }
 .page-hero.page-hero-light { background: var(--paper); color: var(--ink); }
@@ -706,7 +709,7 @@ html.no-motion .btn-donate { animation: none; }
 .event-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .event-hero .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,58,112,0.15), rgba(26,58,112,0.88)); }
 .event-hero .copy { position: relative; z-index: 1; padding: 10rem 0 4rem; width: min(var(--max), calc(100% - 4.8rem)); margin-inline: auto; }
-.event-hero h1 { font-size: clamp(3.2rem, 5vw, 6rem); font-weight: 400; letter-spacing: -0.03em; max-width: 16ch; }
+.event-hero h1 { font-size: clamp(3.2rem, 5vw, 6rem); font-weight: 400; letter-spacing: -0.03em; max-width: var(--prose); text-align: left; text-wrap: balance; }
 
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .gallery button { padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -1010,7 +1013,10 @@ ul.rules li { margin: 0.3rem 0; }
   background: #fff;
   border: 1px solid var(--line-ink);
   border-left: 5px solid var(--accent);
-  padding: 1.6rem 1.6rem 1.6rem 1.8rem;
+  padding: 1.8rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 }
 .benefit:nth-child(2) { border-left-color: var(--yellow); }
 .benefit:nth-child(3) { border-left-color: var(--teal); }
@@ -1138,6 +1144,9 @@ ul.rules li { margin: 0.3rem 0; }
   color: var(--ink);
   padding: 1.8rem 1.6rem;
   border-left: 6px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 }
 .culture-card p, .style-card p, .objective-card p, .value-card p {
   margin: 0.4rem 0 0;
@@ -1623,3 +1632,117 @@ form:has(select[name="role"] option[value="other"]:checked) .role-other {
   display: grid;
 }
 .role-other[hidden] { display: none !important; }
+
+
+/* ========== v2.5 typography alignment ==========
+   Headings + body share a left edge and a common --prose measure.
+   Short hero/CTA blocks are aligned as a unit (left, unless marked centered).
+   Long body is justified on desktop with hyphenation; left on narrow screens.
+   Card grids: left text, equal padding, actions pinned to the card bottom. */
+.wrap, .wrap-wide, .hero-copy, .event-hero .copy, .band-photo .copy {
+  text-align: left;
+}
+.wrap > h2, .wrap-wide > h2,
+.section .wrap > h2, .section .wrap-wide > h2 {
+  text-align: left;
+  max-width: var(--prose);
+  text-wrap: balance;
+}
+.hero-copy, .dance-hero .wrap, .page-hero .wrap {
+  text-align: left;
+}
+.hero-welcome, .hero h1, .hero-lede, .hero-kicker {
+  text-align: left;
+}
+.hero-welcome, .hero h1 { text-wrap: balance; }
+.hero-lede { max-width: var(--prose); }
+.page-hero .lede, .section-head .lede, .section-head .note {
+  max-width: var(--prose);
+  text-align: left;
+}
+.letter-sheet .letter-body { max-width: var(--prose); }
+
+/* Long body copy: justify only in wide columns, never in tight cards */
+@media (min-width: 721px) {
+  .lede, .note,
+  .letter-body p,
+  .panel > p,
+  .section .wrap > p,
+  .section .wrap-wide > p,
+  .page-hero .lede {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Phone: left-align to avoid large justify gaps */
+@media (max-width: 720px) {
+  .lede, .note,
+  .letter-body p,
+  .panel > p,
+  .mission-card p,
+  .section .wrap > p,
+  .section .wrap-wide > p,
+  .page-hero .lede,
+  .wrap p, .wrap-wide p,
+  .card p, .benefit p, .style-card p, .job-card p,
+  .culture-card p, .objective-card p, .value-card p,
+  .board-duties, .letter-body {
+    text-align: left;
+    text-justify: auto;
+  }
+}
+
+/* Cards: consistent left alignment, padding, bottom actions */
+.card, .job-card, .role-card, .board-card, .wall-item, .partner, .mission-card {
+  text-align: left;
+}
+.card-body, .job-card, .role-card .card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+}
+.card-body { padding: 1.8rem 1.6rem 2rem; }
+.job-card, .board-card, .wall-item, .partner, .mission-card {
+  padding: 1.8rem 1.6rem;
+}
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  align-self: flex-start;
+}
+.job-card > p:last-child,
+.board-card > p:last-child {
+  margin-top: auto;
+  padding-top: 1.2rem;
+}
+.card h3, .job-card h3, .benefit h3, .style-card h3,
+.culture-card h3, .objective-card h3, .value-card h3,
+.board-card h3, .mission-card h2, .wall-item strong {
+  text-align: left;
+}
+.card p, .benefit p, .style-card p, .culture-card p,
+.objective-card p, .value-card p, .job-card p, .board-duties,
+.mission-card p {
+  text-align: left;
+}
+
+/* Centered blocks stay centered as a unit (credit, not mixed with ragged body) */
+.footer-bottom, .footer-credit { text-align: center; }
+
+.block-center {
+  text-align: center;
+}
+.block-center h1, .block-center h2, .block-center h3,
+.block-center .lede, .block-center p, .block-center .note {
+  margin-inline: auto;
+  text-align: center;
+}
