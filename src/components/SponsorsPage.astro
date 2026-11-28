@@ -4,6 +4,7 @@ import { t, pick } from "../lib/i18n";
 import { withBase, type Lang } from "../lib/paths";
 import { getCollection } from "astro:content";
 import program from "../content/site/sponsorship.json";
+import { sponsorHref, sponsorRel, sponsorTarget } from "../lib/sponsor";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
@@ -16,6 +17,9 @@ const tiers = program.annualTiers;
     <p class="eyebrow">{copy.sponsorProgram.eyebrow}</p>
     <h1>{copy.sponsorProgram.title}</h1>
     <p class="lede">{copy.sponsorProgram.body}</p>
+    <p style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.8rem">
+      <a class="btn btn-solid" href={sponsorHref(lang)} rel={sponsorRel()} target={sponsorTarget()}>{copy.sponsorProgram.become}</a>
+    </p>
   </div>
 </section>
 <section class="section skin-papel-fiesta" style="padding-top:3rem">
@@ -70,7 +74,10 @@ const tiers = program.annualTiers;
                 <strong>{lang === "es" ? tier.name_es : tier.name_en}</strong>
                 {tier.exclusive && <div class="badge-example">{copy.sponsorProgram.exclusive}</div>}
               </td>
-              <td class="price">${tier.amount.toLocaleString("en-CA")}</td>
+              <td class="price">
+                <div>${tier.amount.toLocaleString("en-CA")}</div>
+                <a class="btn btn-dark tier-cta" href={sponsorHref(lang)} rel={sponsorRel()} target={sponsorTarget()}>{copy.sponsorProgram.become}</a>
+              </td>
               <td>
                 <ul class="rules">
                   {(lang === "es" ? tier.perks_es : tier.perks_en).map((p) => <li>{p}</li>)}
@@ -96,7 +103,8 @@ const tiers = program.annualTiers;
     <ul class="rules">
       {rules.map((r) => <li>{r}</li>)}
     </ul>
-    <p style="margin:1.4rem 0 3rem">
+    <p style="margin:1.4rem 0 3rem;display:flex;flex-wrap:wrap;gap:0.8rem">
+      <a class="btn btn-solid" href={sponsorHref(lang)} rel={sponsorRel()} target={sponsorTarget()}>{copy.sponsorProgram.become}</a>
       <a class="btn btn-dark" href={withBase("/docs/sponsorship-package.pdf")}>{copy.sponsorProgram.pdf}</a>
     </p>
     <ContactForm

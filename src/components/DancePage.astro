@@ -84,9 +84,7 @@ const whys = [
     <h3 style="margin-top:2rem">{copy.dance.mxTitle}</h3>
     <div class="style-grid">
       {mx.map((s) => (
-        <article class:list={["style-card", { "is-proposed": !s.confirmed }]}>
-          {!s.confirmed && <span class="coming-soon">{copy.dance.stylesProposed}</span>}
-          {s.confirmed && <span class="badge-example">{copy.dance.stylesConfirmed}</span>}
+        <article class="style-card">
           <h3>{pick(lang, s.name_en, s.name_es)}</h3>
           <p>{pick(lang, s.desc_en, s.desc_es)}</p>
         </article>
@@ -95,8 +93,7 @@ const whys = [
     <h3 style="margin-top:3rem">{copy.dance.coTitle}</h3>
     <div class="style-grid">
       {co.map((s) => (
-        <article class="style-card is-proposed">
-          <span class="coming-soon">{copy.dance.stylesProposed}</span>
+        <article class="style-card">
           <h3>{pick(lang, s.name_en, s.name_es)}</h3>
           <p>{pick(lang, s.desc_en, s.desc_es)}</p>
         </article>
