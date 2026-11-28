@@ -1,7 +1,11 @@
 ---
 import { t } from "../lib/i18n";
 import type { Lang } from "../lib/paths";
+import { pagePath } from "../lib/paths";
+import { shopHref, shopRel, shopTarget } from "../lib/shop";
+import settings from "../content/site/settings.json";
 import ContactForm from "./ContactForm.astro";
+import PapelPicado from "./PapelPicado.astro";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
@@ -13,40 +17,123 @@ const steps = [
   { title: a.how4Title, body: a.how4Body },
   { title: a.how5Title, body: a.how5Body },
 ];
+const flagColors = ["#E8B22A", "#E00078", "#17A8B8", "#2FAE5C", "#2A3F8F"];
+const bulbColors = ["#F3DF20", "#E8B22A", "#FFF8EF", "#E8B22A", "#F3DF20"];
+const scallop = 150;
+const wirePath = Array.from({ length: 9 }, (_, i) => {
+  const x0 = i * scallop;
+  const x1 = x0 + scallop / 2;
+  const x2 = x0 + scallop;
+  return i === 0
+    ? `M0 16 Q ${x1} 64 ${x2} 16`
+    : `Q ${x1} 64 ${x2} 16`;
+}).join(" ");
+const bulbs = Array.from({ length: 12 }, (_, i) => {
+  const x = (i + 0.5) * (1200 / 12);
+  const local = (x % scallop) / scallop;
+  const y = 16 + 48 * 4 * local * (1 - local);
+  return {
+    x: +(x.toFixed(1)),
+    y: +(y.toFixed(1)),
+    color: bulbColors[i % bulbColors.length],
+    delay: `${((i * 0.22) % 1.8).toFixed(2)}s`,
+  };
+});
+const flags = Array.from({ length: 11 }, (_, i) => ({
+  color: flagColors[i % flagColors.length],
+  delay: `${(i * 0.16).toFixed(2)}s`,
+  sway: i % 2 === 0 ? "5deg" : "-6deg",
+  duration: i % 2 === 0 ? "5.2s" : "6s",
+}));
+const sections = [
+  { id: "businesses", type: "business", title: a.bizTitle, body: a.bizBody, emptyTitle: a.bizEmptyTitle, empty: a.bizEmpty, cta: a.bizCta },
+  { id: "artisans", type: "artisan", title: a.artTitle, body: a.artBody, emptyTitle: a.artEmptyTitle, empty: a.artEmpty, cta: a.artCta },
+  { id: "services", type: "service", title: a.svcTitle, body: a.svcBody, emptyTitle: a.svcEmptyTitle, empty: a.svcEmpty, cta: a.svcCta },
+];
 ---
-<section class="page-hero skin-navy">
+<div class="page-accent page-shop">
+<section class="page-hero shop-hero">
+  <div class="shop-hero-fx" aria-hidden="true">
+    <div class="shop-string-lights">
+      <svg class="shop-wire" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d={wirePath} fill="none" stroke="#5C3D08" stroke-width="5" stroke-linecap="round" />
+        <path d={wirePath} fill="none" stroke="#E8B22A" stroke-width="2.2" stroke-linecap="round" />
+        {bulbs.map((b) => (
+          <g class="shop-bulb" style={`--d:${b.delay}`} transform={`translate(${b.x} ${b.y})`}>
+            <circle r="11" fill={b.color} opacity="0.32" />
+            <circle r="7.4" fill={b.color} />
+            <circle r="3" fill="#fff8e8" opacity="0.85" cy="-1.2" />
+          </g>
+        ))}
+      </svg>
+    </div>
+    <div class="shop-papel-sway">
+      {flags.map((f) => (
+        <span class="shop-flag" style={`--c:${f.color};--d:${f.delay};--s:${f.sway};--t:${f.duration}`}>
+          <svg viewBox="0 0 44 62" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 0 h40 v40 l-20 18 L2 40 Z" fill="var(--c, #E8B22A)" />
+            <circle cx="22" cy="16" r="4" fill="#1a1208" />
+            <path d="M14 28 l8 7 8-7" fill="none" stroke="#1a1208" stroke-width="2.2" />
+            <circle cx="13" cy="38" r="2.2" fill="#1a1208" />
+            <circle cx="31" cy="38" r="2.2" fill="#1a1208" />
+          </svg>
+        </span>
+      ))}
+    </div>
+  </div>
   <div class="wrap">
     <p class="eyebrow">{a.eyebrow}</p>
     <h1>{a.title}</h1>
     <p class="lede">{a.subtitle}</p>
     <p>{a.intro}</p>
-    <p class="note">{a.shareNote}</p>
-    <p style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.8rem">
+    <p class="note">
+      <a href={pagePath(lang, "contact")}>{a.partnershipNote}</a>
+      {" "}
+      <a href={`mailto:${settings.email}`}>{settings.email}</a>
+    </p>
+    <p class="shop-hero-actions">
       <a class="btn btn-solid" href="#apply">{a.applyCta}</a>
+      <a class="btn btn-shop-secondary" href={shopHref(lang)} rel={shopRel()} target={shopTarget()}>{a.shopNow}</a>
     </p>
   </div>
 </section>
+<div class="shop-hero-hem" aria-hidden="true"></div>
+<PapelPicado colors={["#E8B22A", "#E00078", "#2FAE5C", "#17A8B8", "#2A3F8F"]} />
+
+{sections.map((s, i) => (
+  <section class:list={["section", i === 1 ? "skin-artesano" : "skin-cream"]} id={s.id}>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{a.eyebrow}</p>
+        <h2 class="section-title">{s.title}</h2>
+        <p class="lede">{s.body}</p>
+      </div>
+      <div class="artisans-grid" data-featured-listings={s.type}>
+        <article class="artisans-empty">
+          <h3>{s.emptyTitle}</h3>
+          <p>{s.empty}</p>
+          <p class="card-actions">
+            <a class="btn btn-dark" href="#apply" data-preselect-listing={s.type}>{s.cta}</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+))}
 
 <section class="section skin-cream" id="shop">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">{a.eyebrow}</p>
-      <h2 class="section-title">{a.shopAreaTitle}</h2>
+      <h2 class="section-title">{a.shopSocietyTitle}</h2>
     </div>
-    <div class="shop-cards">
-      <article class="culture-card shop-card">
-        <h3>{a.shopArtisansTitle}</h3>
-        <p>{a.shopArtisansBody}</p>
-        <p class="card-actions">
-          <a class="btn btn-dark" href="#apply">{a.shopArtisansCta}</a>
-        </p>
-      </article>
-      <article class="culture-card shop-card shop-card-soon" aria-disabled="true">
-        <span class="coming-soon">{a.comingSoon}</span>
-        <h3>{a.shopSocietyTitle}</h3>
-        <p>{a.shopSocietyBody}</p>
-      </article>
-    </div>
+    <article class="culture-card shop-card shop-card-single">
+      <h3>{a.shopSocietyTitle}</h3>
+      <p>{a.shopSocietyBody}</p>
+      <p class="card-actions">
+        <a class="btn btn-solid" href={shopHref(lang)} rel={shopRel()} target={shopTarget()}>{a.shopNow}</a>
+      </p>
+    </article>
   </div>
 </section>
 
@@ -67,25 +154,9 @@ const steps = [
   </div>
 </section>
 
-<section class="section skin-cream" id="featured">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="section-title">{a.featuredTitle}</h2>
-    </div>
-    <div class="artisans-grid" data-featured-artisans>
-      <article class="artisans-empty">
-        <h3>{a.featuredEmptyTitle}</h3>
-        <p>{a.featuredEmpty}</p>
-        <p class="card-actions">
-          <a class="btn btn-dark" href="#apply">{a.applyCta}</a>
-        </p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="section skin-talavera" id="apply">
   <div class="wrap">
     <ContactForm lang={lang} kind="artisan" />
   </div>
 </section>
+</div>

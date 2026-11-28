@@ -18,6 +18,8 @@
   "zeffyDonateNote": "Official Zeffy donation form. Donate buttons and amount chips use this URL and open it in a new tab.",
   "zeffySponsorUrl": "https://www.zeffy.com/en-CA/ticketing/sponsor-the-hispanic-society-of-kamloops",
   "zeffySponsorNote": "Official Zeffy sponsorship shop. Become a sponsor and per-tier buttons on the Sponsors page use this URL and open it in a new tab.",
+  "zeffyShopUrl": "https://www.zeffy.com/en-CA/ticketing/hispanic-society-of-kamloops-shop",
+  "zeffyShopNote": "Official Zeffy Society shop. Shop now / Ver tienda buttons use this URL and open it in a new tab.",
   "formspreeVolunteer": "https://formspree.io/f/TODO_VOLUNTEER_FORM",
   "formspreeSponsor": "https://formspree.io/f/TODO_SPONSOR_FORM",
   "googleFormVolunteer": "",
