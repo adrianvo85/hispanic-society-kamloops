@@ -13,6 +13,7 @@ const hero = document.querySelector(".hero, .event-hero");
 function setNav() {
   if (!nav) return;
   const threshold = hero ? Math.min(window.innerHeight * 0.62, 480) : 0;
+  nav.classList.toggle("is-compact", window.scrollY > 56);
   nav.classList.toggle("is-light", window.scrollY > threshold || !hero);
 }
 setNav();

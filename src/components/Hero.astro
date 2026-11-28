@@ -1,5 +1,6 @@
 ---
 import PageHeroFx from "./PageHeroFx.astro";
+import OfficialLogo from "./OfficialLogo.astro";
 import { t } from "../lib/i18n";
 import { pagePath, withBase, type Lang } from "../lib/paths";
 import { donateHref } from "../lib/donate";
@@ -27,6 +28,9 @@ const copy = t(lang);
   </div>
   <div class="hero-shade"></div>
   <div class="home-hero-fx" aria-hidden="true"><PageHeroFx theme="home" /></div>
+  <div class="hero-emblem">
+    <OfficialLogo alt={copy.logo.altWordmark} class="hero-emblem-mark" />
+  </div>
   <div class="hero-copy">
     <p class="hero-kicker">
       {copy.hero.kicker}
