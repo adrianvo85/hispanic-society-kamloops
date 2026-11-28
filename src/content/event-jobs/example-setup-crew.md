@@ -3,8 +3,8 @@ slug: example-setup-crew
 example: true
 title_en: Setup and pack-down crew
 title_es: Cuadrilla de montaje y cierre
-event_en: Example posting — a future Society celebration
-event_es: Publicación de ejemplo — una celebración futura de la sociedad
+event_en: Example posting, a future Society celebration
+event_es: Publicación de ejemplo, una celebración futura de la sociedad
 date: ""
 pay_en: Set by the board
 pay_es: Lo determina la mesa directiva
