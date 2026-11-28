@@ -17,7 +17,7 @@ interface Props {
 const { lang, title, description, currentPath = Astro.url.pathname, image } = Astro.props;
 const copy = t(lang);
 const siteName = lang === "es" ? copy.siteTitleEs : copy.siteTitle;
-const pageTitle = title ? `${title} — ${siteName}` : `${copy.siteTitleEs} · ${copy.siteTitle}`;
+const pageTitle = title ? `${title} · ${siteName}` : `${copy.siteTitleEs} · ${copy.siteTitle}`;
 const desc = description || copy.seo.home;
 const canonical = new URL(currentPath, Astro.site);
 const ogImage = new URL(withBase(image || "/images/og-home.jpg"), Astro.site);
