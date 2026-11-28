@@ -1,4 +1,5 @@
 ---
+import PageHeroFx from "./PageHeroFx.astro";
 import ContactForm from "./ContactForm.astro";
 import { t, pick, splitBody } from "../lib/i18n";
 import { type Lang } from "../lib/paths";
@@ -16,9 +17,11 @@ const benefits = [
   { title: copy.volunteer.benefit4Title, body: copy.volunteer.benefit4Body },
   { title: copy.volunteer.benefit5Title, body: copy.volunteer.benefit5Body },
 ];
+
 ---
 <div class="page-accent page-volunteer">
-<section class="page-hero skin-maya">
+<section class="page-hero skin-maya themefx">
+  <PageHeroFx theme="volunteer" />
   <div class="wrap">
     <p class="eyebrow">{copy.volunteer.eyebrow}</p>
     <h1>{copy.volunteer.title}</h1>
