@@ -1,4 +1,5 @@
 ---
+import PageHeroFx from "./PageHeroFx.astro";
 import type { CollectionEntry } from "astro:content";
 import CalendarLinks from "./CalendarLinks.astro";
 import { t, pick, splitBody } from "../lib/i18n";
@@ -23,11 +24,13 @@ const ticketLabel =
   d.ticketsStatus === "partner" ? copy.upcoming.partner :
   copy.upcoming.tickets;
 const rsvpHref = d.rsvpSubject ? `mailto:${settings.email}?subject=${encodeURIComponent(d.rsvpSubject)}` : "";
+
 ---
 <article class="page-accent page-events">
   <header class="event-hero">
     {d.hero && !d.heroIsPlaceholder && <img class="bg" src={withBase(d.hero)} alt="" />}
     <div class="shade"></div>
+    <PageHeroFx theme="events-detail" />
     <div class="copy">
       <p class="eyebrow"><a href={pagePath(lang, "events")} style="color:#fff;text-decoration:none">{copy.event.back}</a></p>
       <p class="card-date" style="color:var(--yellow)">{dateLabel}{timeLabel ? ` · ${timeLabel}` : ""}</p>

@@ -1,0 +1,244 @@
+---
+type HeroTheme = "events" | "events-detail" | "volunteer" | "sponsors" | "board" | "about" | "contact" | "donate" | "learn" | "home";
+interface Props { theme: HeroTheme; }
+const { theme } = Astro.props;
+
+const n = (count: number) => Array.from({ length: count }, (_, i) => i);
+
+const confetti = n(theme === "events-detail" ? 10 : 18).map((i) => ({
+  left: `${6 + ((i * 17) % 88)}%`,
+  top: `${8 + ((i * 11) % 42)}%`,
+  delay: `${-((i * 0.55) % 6)}s`,
+  duration: `${6.5 + (i % 5) * 0.6}s`,
+  size: `${0.5 + (i % 4) * 0.22}rem`,
+  rot: `${(i * 23) % 180}deg`,
+  color: ["#EFA33A", "#E8B22A", "#F3DF20", "#DC1E28", "#FFF8EF"][i % 5],
+}));
+
+const bursts = n(theme === "events-detail" ? 2 : 4).map((i) => ({
+  left: `${12 + i * 24}%`,
+  top: `${18 + (i % 2) * 22}%`,
+  delay: `${i * 1.6}s`,
+}));
+
+const calendars = [
+  { left: "8%", delay: "0s", sway: "5deg" },
+  { left: "78%", delay: "0.8s", sway: "-6deg" },
+  { left: "92%", delay: "1.4s", sway: "4deg" },
+];
+
+const hearts = n(12).map((i) => ({
+  left: `${8 + ((i * 13) % 84)}%`,
+  delay: `${-((i * 1.1) % 9)}s`,
+  duration: `${9 + (i % 5) * 1.2}s`,
+  size: `${1.15 + (i % 4) * 0.4}rem`,
+  color: ["#F5B3DC", "#FFF8EF", "#E76BB0", "#E00078"][i % 4],
+}));
+
+const hands = n(5).map((i) => ({
+  left: `${8 + i * 18}%`,
+  delay: `${-((i * 2.2) % 10)}s`,
+  duration: `${11 + i}s`,
+  size: `${2.1 + (i % 3) * 0.35}rem`,
+}));
+
+const volunteerHearts = n(8).map((i) => ({
+  left: `${12 + ((i * 11) % 76)}%`,
+  delay: `${-((i * 1.4) % 9)}s`,
+  duration: `${10 + (i % 4)}s`,
+  size: `${1.05 + (i % 3) * 0.3}rem`,
+}));
+
+const sponsorFlags = n(11).map((i) => ({
+  color: ["#8A4BB8", "#E8B22A", "#E00078", "#C9A0E8", "#F3DF20"][i % 5],
+  delay: `${(i * 0.16).toFixed(2)}s`,
+  sway: i % 2 === 0 ? "5deg" : "-6deg",
+  duration: i % 2 === 0 ? "5.4s" : "6.2s",
+}));
+
+const sparkles = n(14).map((i) => ({
+  left: `${5 + ((i * 19) % 90)}%`,
+  top: `${12 + ((i * 27) % 70)}%`,
+  delay: `${(i * 0.28) % 3.2}s`,
+  size: `${0.22 + (i % 3) * 0.12}rem`,
+}));
+
+const rays = n(5).map((i) => ({
+  left: `${10 + i * 18}%`,
+  delay: `${i * 0.8}s`,
+  duration: `${11 + i}s`,
+  skew: i % 2 === 0 ? "-12deg" : "10deg",
+}));
+
+const aboutFlags = n(10).map((i) => ({
+  color: ["#DC1E28", "#EFA33A", "#E8B22A", "#E00078", "#FFF8EF"][i % 5],
+  delay: `${(i * 0.15).toFixed(2)}s`,
+  sway: i % 2 === 0 ? "6deg" : "-5deg",
+  duration: i % 2 === 0 ? "5.6s" : "6.4s",
+}));
+
+const mailItems = n(8).map((i) => ({
+  kind: i % 2 === 0 ? "envelope" : "bubble",
+  left: i % 2 === 0 ? `${4 + ((i * 5) % 14)}%` : `${82 + ((i * 3) % 14)}%`,
+  top: `${20 + ((i * 17) % 58)}%`,
+  delay: `${(i * 0.5) % 4}s`,
+  duration: `${5.5 + (i % 4) * 0.8}s`,
+  size: `${2.1 + (i % 3) * 0.4}rem`,
+}));
+
+const flowers = n(8).map((i) => ({
+  left: `${5 + ((i * 12) % 88)}%`,
+  top: `${24 + ((i * 17) % 52)}%`,
+  delay: `${(i * 0.4) % 3}s`,
+  duration: `${5.5 + (i % 3) * 0.7}s`,
+  size: `${2.1 + (i % 4) * 0.5}rem`,
+  rot: `${(i * 18) % 50 - 25}deg`,
+}));
+
+const motes = n(9).map((i) => ({
+  left: `${6 + ((i * 11) % 88)}%`,
+  top: `${20 + ((i * 17) % 65)}%`,
+  delay: `${(i * 0.7) % 6}s`,
+  duration: `${16 + (i % 4) * 2}s`,
+  size: `${0.22 + (i % 3) * 0.1}rem`,
+}));
+---
+<div class={`themefx-layer themefx-${theme}`} aria-hidden="true">
+  {theme === "events" || theme === "events-detail" ? (
+    <>
+      {theme === "events" && (
+        <div class="fx-calendars">
+          {calendars.map((c) => (
+            <span class="fx-calendar" style={`--l:${c.left};--d:${c.delay};--s:${c.sway}`}>
+              <svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="5" width="24" height="20" rx="3" fill="#EFA33A" />
+                <rect x="2" y="5" width="24" height="6" rx="3" fill="#8A4A0A" />
+                <rect x="2" y="8" width="24" height="3" fill="#8A4A0A" />
+                <circle cx="9" cy="8" r="1.3" fill="#FFF8EF" />
+                <circle cx="19" cy="8" r="1.3" fill="#FFF8EF" />
+                <rect x="7" y="14" width="4" height="4" rx="0.6" fill="#FFF8EF" />
+                <rect x="13" y="14" width="4" height="4" rx="0.6" fill="#FFF8EF" />
+                <rect x="19" y="14" width="4" height="4" rx="0.6" fill="#FFF8EF" />
+              </svg>
+            </span>
+          ))}
+        </div>
+      )}
+      {bursts.map((b) => (
+        <span class="fx-burst" style={`--l:${b.left};--t:${b.top};--d:${b.delay}`}></span>
+      ))}
+      {confetti.map((c) => (
+        <span class="fx-confetti" style={`--l:${c.left};--top:${c.top};--d:${c.delay};--t:${c.duration};--s:${c.size};--r:${c.rot};--c:${c.color}`}></span>
+      ))}
+    </>
+  ) : theme === "volunteer" ? (
+    <>
+      {hands.map((h) => (
+        <span class="fx-hand" style={`--l:${h.left};--d:${h.delay};--t:${h.duration};--s:${h.size}`}>
+          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path fill="currentColor" d="M10 29c-2.2 0-4-1.6-4-3.8V16.5a2.2 2.2 0 0 1 4.4 0V18h.2V8.8a2.2 2.2 0 1 1 4.4 0V18h.2V6.6a2.2 2.2 0 1 1 4.4 0V18h.2V9.2a2.2 2.2 0 1 1 4.4 0V20c0 5-3.4 9-10 9H10Z" />
+          </svg>
+        </span>
+      ))}
+      {volunteerHearts.map((h) => (
+        <span class="fx-vheart" style={`--l:${h.left};--d:${h.delay};--t:${h.duration};--s:${h.size}`}>
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill="currentColor" d="M12.1 21.35 10.6 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.6 11.5l-1.3 1.35Z" />
+          </svg>
+        </span>
+      ))}
+    </>
+  ) : theme === "sponsors" ? (
+    <>
+      <div class="fx-papel-row">
+        {sponsorFlags.map((f) => (
+          <span class="fx-flag" style={`--c:${f.color};--d:${f.delay};--s:${f.sway};--t:${f.duration}`}>
+            <svg viewBox="0 0 44 62" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 0 h40 v40 l-20 18 L2 40 Z" fill="var(--c, #8A4BB8)" />
+              <circle cx="22" cy="16" r="4" fill="#1a1020" />
+              <path d="M14 28 l8 7 8-7" fill="none" stroke="#1a1020" stroke-width="2.2" />
+            </svg>
+          </span>
+        ))}
+      </div>
+      <div class="fx-shimmer"></div>
+      {sparkles.map((s) => (
+        <span class="fx-sparkle" style={`--l:${s.left};--t:${s.top};--d:${s.delay};--s:${s.size}`}></span>
+      ))}
+    </>
+  ) : theme === "board" ? (
+    <>
+      <div class="fx-rays">
+        {rays.map((r) => (
+          <span class="fx-ray" style={`--l:${r.left};--d:${r.delay};--t:${r.duration};--k:${r.skew}`}></span>
+        ))}
+      </div>
+      <span class="fx-spot fx-spot-a"></span>
+      <span class="fx-spot fx-spot-b"></span>
+    </>
+  ) : theme === "about" ? (
+    <>
+      <div class="fx-sunrise"></div>
+      <div class="fx-papel-row fx-papel-row-about">
+        {aboutFlags.map((f) => (
+          <span class="fx-flag" style={`--c:${f.color};--d:${f.delay};--s:${f.sway};--t:${f.duration}`}>
+            <svg viewBox="0 0 44 62" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 0 h40 v40 l-20 18 L2 40 Z" fill="var(--c, #DC1E28)" />
+              <circle cx="22" cy="16" r="4" fill="#1a0808" />
+              <path d="M14 28 l8 7 8-7" fill="none" stroke="#1a0808" stroke-width="2.2" />
+            </svg>
+          </span>
+        ))}
+      </div>
+    </>
+  ) : theme === "contact" ? (
+    <>
+      {mailItems.map((m) => (
+        <span class={`fx-mail fx-mail-${m.kind}`} style={`--l:${m.left};--t:${m.top};--d:${m.delay};--dur:${m.duration};--s:${m.size}`}>
+          {m.kind === "envelope" ? (
+            <svg viewBox="0 0 32 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1.5" y="3" width="29" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+              <path d="M2 5.5 16 14.5 30 5.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 36 32" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="32" height="21" rx="8" fill="currentColor" />
+              <path d="M10 22 8 30 18 22" fill="currentColor" />
+            </svg>
+          )}
+        </span>
+      ))}
+    </>
+  ) : theme === "donate" ? (
+    <>
+      {hearts.map((h) => (
+        <span class="fx-rise-heart" style={`--l:${h.left};--d:${h.delay};--t:${h.duration};--s:${h.size};--c:${h.color}`}>
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill="currentColor" d="M12.1 21.35 10.6 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.6 11.5l-1.3 1.35Z" />
+          </svg>
+        </span>
+      ))}
+    </>
+  ) : theme === "learn" ? (
+    <>
+      <div class="fx-petal-wash"></div>
+      {flowers.map((f) => (
+        <span class="fx-marigold" style={`--l:${f.left};--t:${f.top};--d:${f.delay};--dur:${f.duration};--s:${f.size};--r:${f.rot}`}>
+          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            {n(8).map((p) => (
+              <ellipse cx="16" cy="9.2" rx="4.1" ry="8.2" fill={p % 2 === 0 ? "#E8B22A" : "#EFA33A"} transform={`rotate(${p * 45} 16 16)`} />
+            ))}
+            <circle cx="16" cy="16" r="4.2" fill="#E76BB0" />
+            <circle cx="16" cy="16" r="2" fill="#6A1018" />
+          </svg>
+        </span>
+      ))}
+    </>
+  ) : theme === "home" ? (
+    <>
+      {motes.map((m) => (
+        <span class="fx-mote" style={`--l:${m.left};--t:${m.top};--d:${m.delay};--dur:${m.duration};--s:${m.size}`}></span>
+      ))}
+    </>
+  ) : null}
+</div>
