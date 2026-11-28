@@ -1,4 +1,5 @@
 ---
+import PageHeroFx from "./PageHeroFx.astro";
 import EventCard from "./EventCard.astro";
 import { t } from "../lib/i18n";
 import { withBase, type Lang } from "../lib/paths";
@@ -19,9 +20,11 @@ const posters = [
   { src: "/images/gallery/dia-de-los-muertos-2026.webp", en: "Día de los Muertos 2026 poster, Kamloops Museum and Archives.", es: "Afiche del Día de los Muertos 2026, Kamloops Museum and Archives.", credit: "Kamloops Museum and Archives" },
   { src: "/images/gallery/banner-hsk.webp", en: "Hispanic Society of Kamloops banner (former website, June 2024).", es: "Pendón de la Sociedad Hispana de Kamloops (sitio anterior, junio de 2024).", credit: "Hispanic Society of Kamloops (former website)" },
 ];
+
 ---
 <div class="page-accent page-events">
-<section class="page-hero skin-navy">
+<section class="page-hero skin-navy themefx">
+  <PageHeroFx theme="events" />
   <div class="wrap">
     <p class="eyebrow">{copy.upcoming.eyebrow}</p>
     <h1>{copy.nav.events}</h1>
