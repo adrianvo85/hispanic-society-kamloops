@@ -24,7 +24,7 @@ const en = {
     watchEvents: "See events",
     joinFamily: "Join the community",
     comeDance: "Come dance",
-    welcome: "¡Bienvenidos! Welcome to the community.",
+    welcome: "Welcome to the community.",
     scroll: "Scroll",
     kicker: "Since 2019",
     society: "Since 2019",
@@ -154,6 +154,8 @@ const en = {
     noLogo: "Logo pending",
     phone: "Phone",
     visit: "Visit",
+    communityGroup: "Community supporters",
+    eventGroup: "Event sponsors",
   },
   sponsorProgram: {
     eyebrow: "Sponsorship",
@@ -687,6 +689,8 @@ const es: Dict = {
     noLogo: "Logo pendiente",
     phone: "Teléfono",
     visit: "Visitar",
+    communityGroup: "Aliados de la comunidad",
+    eventGroup: "Patrocinadores de evento",
   },
   sponsorProgram: {
     eyebrow: "Patrocinio",
