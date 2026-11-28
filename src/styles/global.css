@@ -81,7 +81,10 @@
   --wide: 90rem;
   --prose: 54rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --nav-h: 6.8rem;
+  --nav-h: 7.2rem;
+  --nav-h-expanded: 11.2rem;
+  --nav-logo: 9.8rem;
+  --nav-logo-compact: 5.8rem;
 }
 
 * { box-sizing: border-box; }
@@ -282,11 +285,15 @@ html.no-motion .btn-donate { animation: none; }
   align-items: center;
   justify-content: space-between;
   gap: 1.6rem;
+  min-height: var(--nav-h-expanded);
+  padding: 0.7rem 2.4rem 0.4rem;
+  color: var(--white);
+  transition: background 0.4s var(--ease), color 0.4s, border-color 0.4s, backdrop-filter 0.4s, min-height 0.45s var(--ease), padding 0.45s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav.is-compact {
   min-height: var(--nav-h);
   padding: 0.6rem 2.2rem 0;
-  color: var(--white);
-  transition: background 0.4s var(--ease), color 0.4s, border-color 0.4s, backdrop-filter 0.4s;
-  border-bottom: 1px solid transparent;
 }
 /* Top fiesta stripe only — not border-image, which also painted a second bar under the nav. */
 .nav::before {
@@ -312,8 +319,17 @@ html.no-motion .btn-donate { animation: none; }
   text-decoration: none;
   min-width: 0;
 }
-.nav-brand img, .nav-brand picture { height: 5.4rem; width: auto; display: block; }
-.nav-brand picture img { height: 5.4rem; width: auto; }
+.nav-brand picture,
+.nav-brand img {
+  height: var(--nav-logo);
+  width: auto;
+  display: block;
+  transition: height 0.45s var(--ease);
+}
+.nav-brand picture img { height: var(--nav-logo); width: auto; }
+.nav.is-compact .nav-brand picture,
+.nav.is-compact .nav-brand img,
+.nav.is-compact .nav-brand picture img { height: var(--nav-logo-compact); }
 .nav-brand .logo-on-light { display: none; }
 .nav.is-light .logo-on-dark { display: none; }
 .nav.is-light .logo-on-light { display: block; }
@@ -399,11 +415,32 @@ html.no-motion .btn-donate { animation: none; }
 .hero {
   position: relative;
   min-height: 100svh;
-  display: grid;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   color: var(--white);
   overflow: hidden;
   background: var(--bg);
+}
+.hero-emblem {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 auto;
+  padding: 11.5rem 2.4rem 1.2rem;
+  pointer-events: none;
+}
+.hero-emblem picture,
+.hero-emblem img {
+  width: clamp(12.5rem, 17vw, 18.5rem);
+  height: auto;
+  display: block;
+  /* Soft, restrained glow — readable on light or dark video, not neon. */
+  filter:
+    drop-shadow(0 0 0.7rem rgba(255, 248, 239, 0.26))
+    drop-shadow(0 0.5rem 1.1rem rgba(10, 18, 36, 0.42));
 }
 .hero-media {
   position: absolute;
@@ -430,7 +467,7 @@ html.no-motion .btn-donate { animation: none; }
   z-index: 2;
   width: min(var(--wide), calc(100% - 4.8rem));
   margin: 0 auto;
-  padding: 11rem 0 7rem;
+  padding: 2.4rem 0 7rem;
 }
 .hero-kicker {
   font-family: var(--font-mono);
@@ -775,7 +812,7 @@ footer.site-footer a:hover { color: var(--accent-text-dark); }
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 3rem;
 }
-.footer-brand img, .footer-brand picture { height: 8.8rem; width: auto; }
+.footer-brand img, .footer-brand picture { height: 14rem; width: auto; }
 .footer-col p, .footer-col a { display: block; margin: 0.45rem 0; color: var(--muted); }
 .footer-col h3 {
   font-family: var(--font-mono);
@@ -809,7 +846,7 @@ footer.site-footer a:hover { color: var(--accent-text-dark); }
   padding-bottom: 0.12em;
 }
 .footer-credit a.tresd:hover { color: var(--accent-text-dark) !important; }
-.footer-brand img, .footer-brand picture img { height: 8.8rem; width: auto; display: block; }
+.footer-brand img, .footer-brand picture img { height: 14rem; width: auto; display: block; }
 
 /* Sticky donate — mobile only */
 .sticky-cta {
@@ -879,11 +916,22 @@ body:has(.hero) .sticky-cta { display: none !important; }
   .wrap, .wrap-wide, .hero-copy, .event-hero .copy { width: min(var(--wide), calc(100% - 3.2rem)); }
   .grid-cards, .wall, .partners, .board-grid, .gallery, .footer-grid { grid-template-columns: 1fr; }
   .impact-grid { grid-template-columns: 1fr 1fr; }
-  .hero-copy { padding: 9rem 0 8rem; }
+  .hero-copy { padding: 1.6rem 0 7.2rem; }
   .hero-welcome { font-size: clamp(3rem, 11vw, 4.4rem); }
   .hero h1 { font-size: clamp(2rem, 6.5vw, 2.8rem); }
   .manifesto { padding: 6rem 0; }
-  .nav-brand img, .nav-brand picture img { height: 4.6rem; }
+  .hero-emblem { padding: 9.2rem 1.6rem 0.6rem; }
+  .hero-emblem picture,
+  .hero-emblem img { width: clamp(10.5rem, 34vw, 14rem); }
+  .footer-brand img,
+  .footer-brand picture,
+  .footer-brand picture img { height: 11.2rem; }
+  :root {
+    --nav-logo: 7.2rem;
+    --nav-logo-compact: 5rem;
+    --nav-h: 6.6rem;
+    --nav-h-expanded: 8.8rem;
+  }
   .hero-credit, .hero-toggle { left: 1.6rem; right: auto; }
   .hero-toggle { left: auto; right: 1.6rem; }
   body { font-size: 1.6rem; }
@@ -892,6 +940,9 @@ body:has(.hero) .sticky-cta { display: none !important; }
   .reveal { opacity: 1; transform: none; }
   .card:hover, .btn:hover { transform: none; }
   * { scroll-behavior: auto !important; }
+  .nav,
+  .nav-brand picture,
+  .nav-brand img { transition: none; }
 }
 
 [hidden] { display: none !important; }
@@ -2422,7 +2473,8 @@ td.price .tier-cta { white-space: nowrap; }
   pointer-events: none;
   overflow: hidden;
 }
-.page-home .hero-copy { z-index: 3; }
+.page-home .hero-copy,
+.page-home .hero-emblem { z-index: 3; }
 .fx-mote {
   position: absolute;
   left: var(--l, 20%);
