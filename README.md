@@ -2,9 +2,9 @@
 
 Public website for the **Hispanic Society of Kamloops / Sociedad Hispana de Kamloops**. Built and donated by [tresD](https://tresd.ca).
 
-- Intended live URL (GitHub Pages): https://adrianvo85.github.io/hispanic-society-kamloops/
+- Live URL: https://hskamloops.ca (www.hskamloops.ca redirects to the apex).
 - Default language: English, with a full Spanish version under `/es/`.
-- The built site is on the `gh-pages` branch. To attach it to that URL, a GitHub account admin should open **Settings → Pages**, choose **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`, and save. The current token could not enable Pages from the API.
+- The built site is published from the `gh-pages` branch (GitHub Pages, custom domain `hskamloops.ca`). The custom domain is declared in `public/CNAME`.
 - GitHub Actions workflows live in `.github/workflows/`. `deploy.yml` builds the site on push to `main` and publishes `dist` to the `gh-pages` branch. `facebook-sync.yml` runs every four hours and skips the sync when `FB_PAGE_TOKEN` is not set.
 
 ## Stack
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-The dev server uses the same `/hispanic-society-kamloops/` base path as GitHub Pages.
+The dev server serves the site at the root path (`/`), matching the live custom domain.
 
 ```bash
 npm run build

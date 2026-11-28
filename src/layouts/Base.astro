@@ -29,7 +29,7 @@ const jsonLd = {
   alternateName: [settings.publicNameEs, settings.publicNameEn],
   foundingDate: settings.registered,
   email: settings.email,
-  url: String(Astro.site) + withBase("/").replace(/\/$/, "") + "/",
+  url: new URL("/", Astro.site).href,
   areaServed: "Kamloops, British Columbia, Canada",
   sameAs: [settings.facebookUrl, settings.instagramUrl],
 };

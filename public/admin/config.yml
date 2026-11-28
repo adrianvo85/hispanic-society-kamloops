@@ -2,8 +2,8 @@
 # For a working login, create a free GitHub OAuth App and a small OAuth proxy,
 # or use Pages CMS instead (see docs/guia-actualizar.md).
 locale: en
-display_url: https://adrianvo85.github.io/hispanic-society-kamloops/
-logo_url: /hispanic-society-kamloops/images/logos/logo-official-512.png
+display_url: https://hskamloops.ca/
+logo_url: /images/logos/logo-official-512.png
 
 backend:
   name: github

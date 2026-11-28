@@ -1,8 +1,8 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://adrianvo85.github.io",
-  base: "/hispanic-society-kamloops",
+  site: "https://hskamloops.ca",
+  base: "/",
   trailingSlash: "always",
   compressHTML: true,
   build: {
