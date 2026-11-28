@@ -490,7 +490,7 @@ html.no-motion .btn-donate { animation: none; }
   font-size: clamp(3.2rem, 5.2vw, 6.4rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
-  max-width: 18ch;
+  max-width: 24ch;
   margin: 0 0 1rem;
   color: var(--white);
 }
