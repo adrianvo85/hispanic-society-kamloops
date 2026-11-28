@@ -2,9 +2,8 @@ import settings from "../content/site/settings.json";
 import { pagePath, type Lang } from "./paths";
 
 /**
- * Single place to set the Society's Zeffy donation page.
- * Keep this empty until the real Zeffy form URL arrives; then set
- * `zeffyDonateUrl` in src/content/site/settings.json (one-line change).
+ * Single place for the Society's Zeffy donation page.
+ * Set `zeffyDonateUrl` in src/content/site/settings.json.
  */
 export const ZEFFY_URL = String(settings.zeffyDonateUrl || "").trim();
 
@@ -14,5 +13,9 @@ export function donateHref(lang: Lang, fallback?: string): string {
 }
 
 export function donateRel(): string | undefined {
-  return ZEFFY_URL ? "noopener" : undefined;
+  return ZEFFY_URL ? "noopener noreferrer" : undefined;
+}
+
+export function donateTarget(): "_blank" | undefined {
+  return ZEFFY_URL ? "_blank" : undefined;
 }
