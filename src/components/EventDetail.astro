@@ -24,7 +24,7 @@ const ticketLabel =
   copy.upcoming.tickets;
 const rsvpHref = d.rsvpSubject ? `mailto:${settings.email}?subject=${encodeURIComponent(d.rsvpSubject)}` : "";
 ---
-<article>
+<article class="page-accent page-events">
   <header class="event-hero">
     {d.hero && !d.heroIsPlaceholder && <img class="bg" src={withBase(d.hero)} alt="" />}
     <div class="shade"></div>
