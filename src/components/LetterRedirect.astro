@@ -4,6 +4,7 @@ import { t } from "../lib/i18n";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const dest = `${pagePath(lang, "board")}#letter`;
+const destAbs = new URL(dest, Astro.site).href;
 const copy = t(lang);
 const title = copy.letter.title;
 ---
@@ -13,7 +14,7 @@ const title = copy.letter.title;
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <link rel="canonical" href={dest} />
+  <link rel="canonical" href={destAbs} />
   <meta http-equiv="refresh" content={`0;url=${dest}`} />
   <script is:inline define:vars={{ dest }}>
     location.replace(dest);
