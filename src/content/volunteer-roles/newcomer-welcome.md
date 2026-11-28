@@ -2,10 +2,10 @@
 slug: newcomer-welcome
 placeholder: true
 title_en: Newcomer welcome
-title_es: Bienvenida a familias recién llegadas
+title_es: Bienvenida a personas recién llegadas
 order: 11
 ---
-Accompany newly arrived families (the Society's first published purpose).
+Accompany people newly arrived in Kamloops (the Society's first published purpose).
 
 <!-- ES -->
-Acompaña a familias que llegan a Kamloops (el primer propósito publicado de la sociedad).
+Acompaña a personas que llegan a Kamloops (el primer propósito publicado de la sociedad).
