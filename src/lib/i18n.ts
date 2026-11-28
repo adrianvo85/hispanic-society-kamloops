@@ -314,8 +314,8 @@ const en = {
   },
   impact: {
     eyebrow: "Our impact",
-    title: "Every event, every volunteer hour, and every donation keeps our culture alive in Kamloops.",
-    body: "These figures come from the public record and from events documented on this site. Attendance and membership numbers will appear here when the Society publishes them.",
+    title: "We bring Kamloops together through culture.",
+    body: "We welcome newcomers, celebrate with our neighbours, and volunteer to help build a stronger, more diverse city for everyone.",
     sinceLabel: "Since",
     societyLabel: "Registered BC Society",
     eventsLabel: "Documented public gatherings, 2024–2026",
@@ -847,8 +847,8 @@ const es: Dict = {
   },
   impact: {
     eyebrow: "Nuestro impacto",
-    title: "Cada evento, cada hora de voluntariado y cada donación mantienen viva nuestra cultura en Kamloops.",
-    body: "Estas cifras salen del registro público y de los eventos documentados en este sitio. Los números de asistencia o de membresía aparecerán cuando la sociedad los publique.",
+    title: "Unimos a Kamloops a través de la cultura.",
+    body: "Damos la bienvenida a quienes llegan, celebramos con nuestras vecinas y vecinos, y con nuestro voluntariado ayudamos a construir una ciudad más fuerte y diversa para todas y todos.",
     sinceLabel: "Desde",
     societyLabel: "Sociedad registrada en C.B.",
     eventsLabel: "Encuentros públicos documentados, 2024–2026",
