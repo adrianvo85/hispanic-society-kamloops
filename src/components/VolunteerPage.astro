@@ -80,7 +80,7 @@ const benefits = [
     <div class="grid-cards">
       {jobs.map((j) => {
         const title = pick(lang, j.data.title_en, j.data.title_es);
-        const subject = `Application: ${j.data.title_en} — Hispanic Society of Kamloops`;
+        const subject = `Application: ${j.data.title_en}, Hispanic Society of Kamloops`;
         const mailto = `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;
         return (
           <article class="job-card">
