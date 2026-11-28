@@ -6,7 +6,7 @@ import { t, pick } from "../lib/i18n";
 import { pagePath, withBase, type Lang } from "../lib/paths";
 import { allEvents, splitEvents } from "../lib/events";
 import { getCollection } from "astro:content";
-import { ZEFFY_URL, donateHref, donateRel, donateTarget } from "../lib/donate";
+import { donateHref } from "../lib/donate";
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -142,21 +142,19 @@ const cultureCards = [
     <h2 class="reveal">{copy.donate.title}</h2>
     <p class="lede reveal">{copy.donate.body}</p>
     <div class="amounts reveal">
-      {copy.donate.amounts.map((n) => {
-        const href = donateHref(lang);
-        return (
-          <a class="amount" href={href} rel={donateRel()} target={donateTarget()}>
-            <strong>${n}</strong>
-            <span>CAD</span>
-          </a>
-        );
-      })}
+      {copy.donate.amounts.map((n) => (
+        <a class="amount" href={donateHref(lang)}>
+          <strong>${n}</strong>
+          <span>CAD</span>
+        </a>
+      ))}
     </div>
-    {ZEFFY_URL ? (
-      <a class="btn btn-dark" href={ZEFFY_URL} rel={donateRel()} target={donateTarget()}>{copy.donate.cta}</a>
-    ) : (
-      <p class="note reveal">{copy.donate.pending}</p>
-    )}
+    <p style="margin-top:0.4rem">
+      <a class="btn btn-donate" href={donateHref(lang)}>
+        <svg class="btn-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.1 21.35 10.6 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.6 11.5l-1.3 1.35Z"/></svg>
+        {copy.donate.cta}
+      </a>
+    </p>
     <p class="note" style="margin-top:1.6rem">{copy.donate.invoiceNote}</p>
     <div class="panel" style="margin-top:2.8rem">
       <p class="eyebrow">{copy.donate.almaEyebrow}</p>
@@ -166,9 +164,6 @@ const cultureCards = [
         <a class="btn btn-dark" href={pagePath(lang, "dance") + "#support"}>{copy.donate.almaCta}</a>
       </p>
     </div>
-    <p style="margin-top:1.8rem">
-      <a class="btn btn-solid" href={donateHref(lang)} rel={donateRel()} target={donateTarget()}>{copy.donate.cta}</a>
-    </p>
   </div>
 </section>
 
