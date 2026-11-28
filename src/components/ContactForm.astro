@@ -61,9 +61,14 @@ const submit =
         <label>{copy.volunteer.phone}<input name="phone" /></label>
         <label>
           {copy.volunteer.role}
-          <select name="role">
+          <select name="role" data-role-select>
             {roles.map((r) => <option value={r.value}>{r.label}</option>)}
+            <option value="other">{copy.volunteer.roleOther}</option>
           </select>
+        </label>
+        <label class="role-other" hidden>
+          {copy.volunteer.roleOtherSpecify}
+          <input name="role_other" data-role-other autocomplete="off" />
         </label>
         <label>
           {copy.volunteer.langPref}
@@ -115,3 +120,24 @@ const submit =
     <button class="btn btn-dark" type="submit">{submit}</button>
   </form>
 </div>
+<script is:inline>
+  (function () {
+    function sync(select) {
+      const form = select.closest("form");
+      if (!form) return;
+      const wrap = form.querySelector(".role-other");
+      const input = form.querySelector("[data-role-other]");
+      if (!wrap || !input) return;
+      const on = select.value === "other";
+      wrap.hidden = !on;
+      input.disabled = !on;
+      input.required = on;
+      if (!on) input.value = "";
+    }
+    document.addEventListener("change", function (event) {
+      const select = event.target && event.target.closest && event.target.closest("[data-role-select]");
+      if (select) sync(select);
+    });
+    document.querySelectorAll("[data-role-select]").forEach(sync);
+  })();
+</script>

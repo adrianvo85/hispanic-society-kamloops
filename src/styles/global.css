@@ -1427,3 +1427,199 @@ body > .color-bar:first-of-type { display: none; }
   .dance-streamers span { animation: none !important; }
   .btn-hire-dance:hover { transform: none; }
 }
+
+/* Dance light sections: body copy must be dark ink, not the cream --muted used on navy */
+.page-dance .skin-dance-cream,
+.page-dance .skin-dance-teal,
+.page-dance .skin-dance-gold,
+.page-dance .skin-dance-rosa {
+  color: #0c0e11;
+}
+.page-dance .skin-dance-cream h2,
+.page-dance .skin-dance-cream h3,
+.page-dance .skin-dance-teal h2,
+.page-dance .skin-dance-teal h3,
+.page-dance .skin-dance-gold h2,
+.page-dance .skin-dance-gold h3,
+.page-dance .skin-dance-rosa h2,
+.page-dance .skin-dance-rosa h3 {
+  color: #0c0e11;
+}
+.page-dance .skin-dance-cream .lede,
+.page-dance .skin-dance-cream .note,
+.page-dance .skin-dance-cream p,
+.page-dance .skin-dance-cream li,
+.page-dance .skin-dance-teal .lede,
+.page-dance .skin-dance-teal .note,
+.page-dance .skin-dance-teal p,
+.page-dance .skin-dance-teal li,
+.page-dance .skin-dance-gold .lede,
+.page-dance .skin-dance-gold .note,
+.page-dance .skin-dance-gold p,
+.page-dance .skin-dance-gold li,
+.page-dance .skin-dance-rosa .lede,
+.page-dance .skin-dance-rosa .note,
+.page-dance .skin-dance-rosa p,
+.page-dance .skin-dance-rosa li {
+  color: #2a1810;
+  opacity: 1;
+}
+.page-dance .skin-dance-cream .panel,
+.page-dance .skin-dance-gold .benefit,
+.page-dance .skin-dance-teal .style-card,
+.page-dance .skin-dance-rosa .amount {
+  color: #0c0e11;
+}
+.page-dance .skin-dance-gold .benefit p,
+.page-dance .skin-dance-teal .style-card p,
+.page-dance .skin-dance-cream .panel p {
+  color: #2a1810;
+}
+
+/* Animated stage lights behind the dance header */
+.dance-lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.dl-spot {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+.dl-spot-a {
+  width: 58%;
+  height: 80%;
+  top: -28%;
+  left: -12%;
+  background: radial-gradient(closest-side, rgba(245, 197, 24, 0.42), rgba(245, 197, 24, 0) 72%);
+}
+.dl-spot-b {
+  width: 50%;
+  height: 70%;
+  top: -22%;
+  right: -14%;
+  background: radial-gradient(closest-side, rgba(229, 9, 127, 0.4), rgba(229, 9, 127, 0) 72%);
+}
+.dl-spot-c {
+  width: 62%;
+  height: 70%;
+  bottom: -32%;
+  left: 22%;
+  background: radial-gradient(closest-side, rgba(23, 168, 180, 0.36), rgba(23, 168, 180, 0) 72%);
+}
+.dl-beam {
+  position: absolute;
+  top: -18%;
+  width: 22%;
+  height: 150%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(245, 197, 24, 0.1) 42%, transparent 78%);
+  clip-path: polygon(38% 0, 62% 0, 92% 100%, 8% 100%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  opacity: 0.55;
+  will-change: transform, opacity;
+}
+.dl-beam-a { left: 8%; }
+.dl-beam-b { left: 40%; background: linear-gradient(180deg, rgba(255, 248, 239, 0.26), rgba(229, 9, 127, 0.12) 40%, transparent 78%); }
+.dl-beam-c { left: 68%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dl-spot-a { animation: dl-drift-a 11s ease-in-out infinite; }
+  .dl-spot-b { animation: dl-drift-b 13s ease-in-out infinite; }
+  .dl-spot-c { animation: dl-drift-c 15s ease-in-out infinite; }
+  .dl-beam-a { animation: dl-sweep-a 9s ease-in-out infinite; }
+  .dl-beam-b { animation: dl-sweep-b 11s ease-in-out infinite 0.8s; }
+  .dl-beam-c { animation: dl-sweep-c 10s ease-in-out infinite 0.4s; }
+}
+@keyframes dl-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+  50% { transform: translate(9%, 8%) scale(1.12); opacity: 1; }
+}
+@keyframes dl-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate(-8%, 7%) scale(1.1); opacity: 1; }
+}
+@keyframes dl-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.65; }
+  50% { transform: translate(6%, -6%) scale(1.14); opacity: 0.95; }
+}
+@keyframes dl-sweep-a {
+  0%, 100% { transform: rotate(-16deg); opacity: 0.4; }
+  50% { transform: rotate(14deg); opacity: 0.7; }
+}
+@keyframes dl-sweep-b {
+  0%, 100% { transform: rotate(12deg); opacity: 0.38; }
+  50% { transform: rotate(-15deg); opacity: 0.68; }
+}
+@keyframes dl-sweep-c {
+  0%, 100% { transform: rotate(-10deg); opacity: 0.36; }
+  50% { transform: rotate(13deg); opacity: 0.66; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dance-lights * { animation: none !important; }
+  .dl-spot, .dl-beam { opacity: 0.4; }
+}
+
+/* Home Our impact: light-pink papel picado wallpaper */
+.skin-papel-rosa,
+.impact.skin-papel-rosa {
+  color: #0c0e11;
+  background-color: #FDE8F3;
+  background-image:
+    linear-gradient(rgba(253, 232, 243, 0.78), rgba(253, 232, 243, 0.86)),
+    url("../assets/patterns/papel-rosa.svg");
+  background-size: auto, 280px 140px;
+  background-position: 0 0, 0 0;
+  border-top: 1px solid rgba(155, 11, 90, 0.16);
+}
+.skin-papel-rosa .eyebrow { color: #AB065F; }
+.skin-papel-rosa h2,
+.skin-papel-rosa .stat strong { color: #0c0e11; }
+.skin-papel-rosa .lede,
+.skin-papel-rosa .note,
+.skin-papel-rosa .stat span {
+  color: #2a1810;
+  opacity: 1;
+}
+.impact.skin-papel-rosa .stat {
+  border-top-color: rgba(12, 14, 17, 0.16);
+}
+
+/* Sponsors: multi-colour papel picado on cream — different motif/scale than home */
+.skin-papel-fiesta {
+  color: #0c0e11;
+  background-color: #FFF8EF;
+  background-image:
+    linear-gradient(rgba(255, 248, 239, 0.82), rgba(255, 248, 239, 0.88)),
+    url("../assets/patterns/papel-fiesta.svg");
+  background-size: auto, 400px 220px;
+  background-position: 0 0, 0 0;
+}
+.skin-papel-fiesta .eyebrow { color: #AB065F; }
+.skin-papel-fiesta h1,
+.skin-papel-fiesta h2,
+.skin-papel-fiesta h3 { color: #0c0e11; }
+.skin-papel-fiesta .lede,
+.skin-papel-fiesta .note,
+.skin-papel-fiesta p,
+.skin-papel-fiesta li,
+.skin-papel-fiesta .muted-sm {
+  color: #2a1810;
+  opacity: 1;
+}
+.skin-papel-fiesta .wall-item,
+.skin-papel-fiesta .objective-card,
+.skin-papel-fiesta .table-wrap,
+.skin-papel-fiesta table {
+  background: #fff;
+}
+
+/* Volunteer "Other" role field (CSS fallback if :has is supported) */
+form:has(select[name="role"] option[value="other"]:checked) .role-other {
+  display: grid;
+}
+.role-other[hidden] { display: none !important; }
