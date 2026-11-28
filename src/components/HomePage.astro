@@ -6,7 +6,7 @@ import { t, pick } from "../lib/i18n";
 import { pagePath, withBase, type Lang } from "../lib/paths";
 import { allEvents, splitEvents } from "../lib/events";
 import { getCollection } from "astro:content";
-import settings from "../content/site/settings.json";
+import { ZEFFY_URL, donateHref, donateRel } from "../lib/donate";
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -40,7 +40,7 @@ const cultureCards = [
 
 <PapelPicado />
 
-<section class="impact skin-navy" id="impact">
+<section class="impact skin-papel-rosa" id="impact">
   <div class="wrap-wide">
     <div class="section-head reveal">
       <p class="eyebrow">{copy.impact.eyebrow}</p>
@@ -142,17 +142,17 @@ const cultureCards = [
     <p class="lede reveal">{copy.donate.body}</p>
     <div class="amounts reveal">
       {copy.donate.amounts.map((n) => {
-        const href = settings.zeffyDonateUrl || pagePath(lang, "donate");
+        const href = donateHref(lang);
         return (
-          <a class="amount" href={href}>
+          <a class="amount" href={href} rel={donateRel()}>
             <strong>${n}</strong>
             <span>CAD</span>
           </a>
         );
       })}
     </div>
-    {settings.zeffyDonateUrl ? (
-      <a class="btn btn-dark" href={settings.zeffyDonateUrl} rel="noopener">{copy.donate.cta}</a>
+    {ZEFFY_URL ? (
+      <a class="btn btn-dark" href={ZEFFY_URL} rel="noopener">{copy.donate.cta}</a>
     ) : (
       <p class="note reveal">{copy.donate.pending}</p>
     )}
