@@ -10,6 +10,10 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
 const sponsors = await getCollection("sponsors");
+const eventSponsors = sponsors.filter((s) => s.data.tier !== "community")
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, lang === "es" ? "es" : "en"));
+const communitySponsors = sponsors.filter((s) => s.data.tier === "community")
+  .sort((a, b) => a.data.name.localeCompare(b.data.name, lang === "es" ? "es" : "en"));
 const rules = lang === "es" ? program.rules_es : program.rules_en;
 const tiers = program.annualTiers;
 
@@ -29,16 +33,36 @@ const tiers = program.annualTiers;
 <section class="section skin-papel-fiesta" style="padding-top:3rem">
   <div class="wrap">
     <h2>{copy.sponsors.wallTitle}</h2>
-    <div class="wall" style="margin-top:1.2rem">
-      {sponsors.map((s) => (
-        <a class="wall-item" href={s.data.url || "#"} rel={s.data.url ? "noopener" : undefined}>
-          {s.data.logo ? <img class="sponsor-logo" src={withBase(s.data.logo)} alt="" /> : None}
-          <strong>{s.data.name}</strong>
-          <p class="muted-sm">{pick(lang, s.data.tierLabel_en, s.data.tierLabel_es)}</p>
-          {s.data.phone && <p class="muted-sm">{copy.sponsors.phone}: {s.data.phone}</p>}
-        </a>
-      ))}
-    </div>
+    {eventSponsors.length > 0 && (
+      <>
+        <h3 style="margin-top:2.2rem">{copy.sponsors.eventGroup}</h3>
+        <div class="wall" style="margin-top:1.2rem">
+          {eventSponsors.map((s) => (
+            <a class="wall-item" href={s.data.url || "#"} rel={s.data.url ? "noopener" : undefined}>
+              {s.data.logo ? <img class="sponsor-logo" src={withBase(s.data.logo)} alt="" /> : None}
+              <strong>{s.data.name}</strong>
+              <p class="muted-sm">{pick(lang, s.data.tierLabel_en, s.data.tierLabel_es)}</p>
+              {s.data.phone && <p class="muted-sm">{copy.sponsors.phone}: {s.data.phone}</p>}
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+    {communitySponsors.length > 0 && (
+      <>
+        <h3 style="margin-top:3.2rem">{copy.sponsors.communityGroup}</h3>
+        <div class="wall" style="margin-top:1.2rem">
+          {communitySponsors.map((s) => (
+            <a class="wall-item" href={s.data.url || "#"} rel={s.data.url ? "noopener" : undefined}>
+              {s.data.logo ? <img class="sponsor-logo" src={withBase(s.data.logo)} alt="" /> : None}
+              <strong>{s.data.name}</strong>
+              <p class="muted-sm">{pick(lang, s.data.tierLabel_en, s.data.tierLabel_es)}</p>
+              {s.data.phone && <p class="muted-sm">{copy.sponsors.phone}: {s.data.phone}</p>}
+            </a>
+          ))}
+        </div>
+      </>
+    )}
 
 
     <h2 style="margin-top:4rem">{copy.sponsorProgram.whyTitle}</h2>

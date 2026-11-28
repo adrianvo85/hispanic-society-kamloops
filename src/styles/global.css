@@ -2598,3 +2598,158 @@ td.price .tier-cta { white-space: nowrap; }
   .fx-papel-row { height: 5.2rem; }
   .fx-calendar { width: 1.9rem; }
 }
+
+/* ========== v2.11 home: dance, sponsor marquee, mission/vision/impact ========== */
+#culture, #dance, #volunteer, #sponsors, #events, #donate, #about, #vision, #impact {
+  scroll-margin-top: calc(var(--nav-h) + 1.8rem);
+}
+
+.home-dance {
+  --pinata-pink: #E5097F;
+  --pinata-orange: #E85D04;
+  --pinata-yellow: #F5C518;
+  --pinata-turquoise: #17A8B4;
+  --pinata-green: #2E9A5C;
+  --pinata-purple: #5B2C8C;
+  position: relative;
+  overflow: hidden;
+  padding: 6.4rem 0 5.6rem;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 14% 20%, rgba(229, 9, 127, 0.5), transparent 50%),
+    radial-gradient(ellipse at 88% 10%, rgba(245, 197, 24, 0.22), transparent 42%),
+    radial-gradient(ellipse at 78% 88%, rgba(23, 168, 180, 0.26), transparent 50%),
+    linear-gradient(165deg, #1A3A70 0%, #4A1C7A 48%, #9B0B5A 100%);
+}
+.home-dance .wrap { position: relative; z-index: 1; }
+.home-dance .eyebrow { color: var(--yellow); }
+.home-dance h2 { color: var(--cream); }
+.home-dance .lede,
+.home-dance .note { color: var(--cream); opacity: 0.92; }
+.home-dance-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 70%, rgba(229, 9, 127, 0.22), transparent 36%),
+    radial-gradient(circle at 70% 30%, rgba(245, 197, 24, 0.12), transparent 32%);
+}
+.home-dance .dance-hero-actions {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+.home-dance .btn-dance-secondary {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  color: #1A3A70;
+  font-weight: 700;
+  font-size: 1.55rem;
+  padding: 1rem 1.7rem;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+.home-dance .btn-dance-secondary:hover {
+  background: #fff8ef;
+  color: #1A3A70;
+}
+
+.sponsor-marquee {
+  overflow: hidden;
+  margin-top: 0.4rem;
+  padding-inline: 1.2rem;
+  mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+.sponsor-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.2rem;
+  width: max-content;
+  padding: 0.8rem 0 1.4rem;
+}
+.sponsor-marquee-dup {
+  display: flex;
+  align-items: stretch;
+  gap: 1.2rem;
+  margin-left: 1.2rem;
+}
+.sponsor-marquee .wall-item {
+  flex: 0 0 22rem;
+  width: 22rem;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.sponsor-marquee .wall-item:hover,
+.sponsor-marquee .wall-item:focus-visible {
+  transform: translateY(-0.45rem);
+  box-shadow: 0 12px 28px rgba(16, 24, 40, 0.12);
+}
+.sponsor-wall-static { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sponsor-marquee-track {
+    animation: sponsor-scroll 48s linear infinite;
+  }
+  .sponsor-marquee:hover .sponsor-marquee-track,
+  .sponsor-marquee:focus-within .sponsor-marquee-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes sponsor-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-marquee { display: none; }
+  .sponsor-wall-static { display: grid; }
+  .home-dance .btn-hire-dance:hover { transform: none; }
+  .sponsor-marquee .wall-item { transition: none; }
+}
+
+.home-identity {
+  padding: 7.2rem 0 6.4rem;
+}
+.identity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4rem;
+  margin-top: 1.2rem;
+}
+.identity-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line-ink);
+  padding: 2.6rem 2.4rem 2.4rem;
+}
+.identity-card h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.6rem, 3.4vw, 3.4rem);
+}
+.identity-card p { margin: 0; }
+.identity-slogan {
+  margin-top: 1.8rem !important;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.2rem, 2.8vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.home-identity .pending-note { margin-top: 1.6rem; }
+.identity-impact { margin-top: 5.2rem; }
+
+@media (max-width: 720px) {
+  .home-dance { padding: 5.2rem 0 4.6rem; }
+  .home-dance .btn-hire-dance { font-size: 1.6rem; padding: 1.05rem 1.8rem; }
+  .identity-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .home-identity { padding: 5.6rem 0 5.2rem; }
+  .identity-impact { margin-top: 3.6rem; }
+  .sponsor-marquee .wall-item { flex-basis: 18.5rem; width: 18.5rem; }
+  .sponsor-marquee {
+    padding-inline: 0.8rem;
+    mask-image: linear-gradient(90deg, transparent, #000 1.4rem, #000 calc(100% - 1.4rem), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.4rem, #000 calc(100% - 1.4rem), transparent);
+  }
+}

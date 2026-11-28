@@ -24,6 +24,12 @@ const cultureCards = [
   { title: copy.culture.card3Title, body: copy.culture.card3Body },
   { title: copy.culture.card4Title, body: copy.culture.card4Body },
 ];
+const isCommunity = (s: (typeof sponsors)[number]) => s.data.tier === "community";
+const sponsorsSorted = [...sponsors].sort((a, b) => {
+  const rank = Number(isCommunity(a)) - Number(isCommunity(b));
+  if (rank) return rank;
+  return a.data.name.localeCompare(b.data.name, lang === "es" ? "es" : "en");
+});
 ---
 <div class="page-accent page-home">
 <Hero lang={lang} />
@@ -41,31 +47,92 @@ const cultureCards = [
 
 <PapelPicado />
 
-<section class="impact skin-papel-rosa" id="impact">
+<section class="section skin-teal" id="culture">
+
+  <div class="wrap">
+    <p class="eyebrow reveal">{copy.culture.eyebrow}</p>
+    <h2 class="reveal">{copy.culture.title}</h2>
+    <p class="lede reveal">{copy.culture.lede}</p>
+    <div class="culture-grid">
+      {cultureCards.map((c) => (
+        <article class="culture-card reveal">
+          <span class="coming-soon">{copy.culture.comingSoon}</span>
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+        </article>
+      ))}
+    </div>
+    <p class="note reveal" style="margin-top:1.6rem;color:rgba(255,248,239,0.92)">{copy.culture.note}</p>
+    <p style="margin-top:2rem">
+      <a class="btn btn-solid" href={pagePath(lang, "learn")}>{copy.culture.cta}</a>
+    </p>
+  </div>
+</section>
+
+<section class="home-dance" id="dance">
+  <div class="home-dance-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">{copy.dance.eyebrow}</p>
+    <h2 class="reveal">{copy.dance.title}</h2>
+    <p class="lede reveal">{copy.dance.intro}</p>
+    <p class="note">{copy.dance.formerly}</p>
+    <div class="dance-hero-actions">
+      <a class="btn-hire-dance" href={pagePath(lang, "dance") + "#hire"}>{copy.dance.hireHeroCta}</a>
+      <a class="btn-dance-secondary" href={pagePath(lang, "dance")}>{copy.dance.joinCta}</a>
+    </div>
+  </div>
+</section>
+<div class="jalisco-hem" aria-hidden="true"></div>
+
+<section class="section skin-maya" id="volunteer">
+  <div class="wrap reveal">
+    <p class="eyebrow">{copy.volunteer.eyebrow}</p>
+    <h2 class="section-title">{copy.volunteer.title}</h2>
+    <p class="lede">{copy.volunteer.body}</p>
+    <p style="margin-top:2rem">
+      <a class="btn btn-solid" href={pagePath(lang, "volunteer")}>{copy.volunteer.sticky}</a>
+    </p>
+  </div>
+</section>
+
+<section class="section skin-cream" id="sponsors">
   <div class="wrap-wide">
     <div class="section-head reveal">
-      <p class="eyebrow">{copy.impact.eyebrow}</p>
-      <h2>{copy.impact.title}</h2>
-      <p class="lede">{copy.impact.body}</p>
+      <p class="eyebrow">{copy.sponsors.eyebrow}</p>
+      <h2>{copy.sponsors.wallTitle}</h2>
     </div>
-    <div class="impact-grid">
-      <div class="stat reveal">
-        <strong>2019</strong>
-        <span>{copy.impact.sinceLabel}</span>
-      </div>
-      <div class="stat reveal">
-        <strong>{documented}</strong>
-        <span>{copy.impact.eventsLabel}</span>
-      </div>
-      <div class="stat reveal">
-        <strong>{partners.length}</strong>
-        <span>{copy.impact.partnersLabel}</span>
-      </div>
-      <div class="stat reveal">
-        <strong>{copy.impact.languagesValue}</strong>
-        <span>{copy.impact.languagesLabel}</span>
+    <div class="sponsor-marquee" aria-label={copy.sponsors.wallTitle}>
+      <div class="sponsor-marquee-track">
+        {sponsorsSorted.map((s) => (
+          <a class="wall-item" href={s.data.url || pagePath(lang, "sponsors")} rel={s.data.url ? "noopener" : undefined}>
+            {s.data.logo ? <img class="sponsor-logo" src={withBase(s.data.logo)} alt={s.data.name} /> : <strong>{s.data.name}</strong>}
+            <strong>{s.data.name}</strong>
+            <p class="muted-sm">{pick(lang, s.data.tierLabel_en, s.data.tierLabel_es)}</p>
+          </a>
+        ))}
+        <div class="sponsor-marquee-dup" aria-hidden="true">
+          {sponsorsSorted.map((s) => (
+            <a class="wall-item" href={s.data.url || pagePath(lang, "sponsors")} rel={s.data.url ? "noopener" : undefined} tabindex="-1">
+              {s.data.logo ? <img class="sponsor-logo" src={withBase(s.data.logo)} alt="" /> : <strong>{s.data.name}</strong>}
+              <strong>{s.data.name}</strong>
+              <p class="muted-sm">{pick(lang, s.data.tierLabel_en, s.data.tierLabel_es)}</p>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
+    <div class="wall sponsor-wall-static">
+      {sponsorsSorted.map((s) => (
+        <a class="wall-item" href={s.data.url || pagePath(lang, "sponsors")} rel={s.data.url ? "noopener" : undefined}>
+          {s.data.logo ? <img class="sponsor-logo" src={withBase(s.data.logo)} alt={s.data.name} /> : <strong>{s.data.name}</strong>}
+          <strong>{s.data.name}</strong>
+          <p class="muted-sm">{pick(lang, s.data.tierLabel_en, s.data.tierLabel_es)}</p>
+        </a>
+      ))}
+    </div>
+    <p style="margin-top:2rem">
+      <a class="btn btn-dark" href={pagePath(lang, "sponsors")}>{copy.sponsors.programCta}</a>
+    </p>
   </div>
 </section>
 
@@ -102,40 +169,6 @@ const cultureCards = [
   </div>
 </section>
 
-<section class="section skin-teal" id="culture">
-  <div class="wrap">
-    <p class="eyebrow reveal">{copy.culture.eyebrow}</p>
-    <h2 class="reveal">{copy.culture.title}</h2>
-    <p class="lede reveal">{copy.culture.lede}</p>
-    <div class="culture-grid">
-      {cultureCards.map((c) => (
-        <article class="culture-card reveal">
-          <span class="coming-soon">{copy.culture.comingSoon}</span>
-          <h3>{c.title}</h3>
-          <p>{c.body}</p>
-        </article>
-      ))}
-    </div>
-    <p class="note reveal" style="margin-top:1.6rem;color:rgba(255,248,239,0.92)">{copy.culture.note}</p>
-    <p style="margin-top:2rem">
-      <a class="btn btn-solid" href={pagePath(lang, "learn")}>{copy.culture.cta}</a>
-    </p>
-  </div>
-</section>
-
-<section class="section skin-cream" id="dance">
-  <div class="wrap">
-    <p class="eyebrow reveal">{copy.dance.eyebrow}</p>
-    <h2 class="reveal">{copy.dance.title}</h2>
-    <p class="lede reveal">{copy.dance.intro}</p>
-    <p class="note">{copy.dance.formerly}</p>
-    <p style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.8rem">
-      <a class="btn btn-dark" href={pagePath(lang, "dance")}>{copy.dance.joinCta}</a>
-      <a class="btn btn-jade" href={pagePath(lang, "dance") + "#hire"}>{copy.dance.hireCta}</a>
-    </p>
-  </div>
-</section>
-
 <section class="section skin-talavera" id="donate">
   <div class="wrap">
     <p class="eyebrow reveal">{copy.donate.eyebrow}</p>
@@ -167,45 +200,40 @@ const cultureCards = [
   </div>
 </section>
 
-<section class="section skin-maya" id="volunteer">
-  <div class="wrap reveal">
-    <p class="eyebrow">{copy.volunteer.eyebrow}</p>
-    <h2 class="section-title">{copy.volunteer.title}</h2>
-    <p class="lede">{copy.volunteer.body}</p>
-    <p style="margin-top:2rem">
-      <a class="btn btn-solid" href={pagePath(lang, "volunteer")}>{copy.volunteer.sticky}</a>
-    </p>
-  </div>
-</section>
-
-<section class="section skin-cream" id="sponsors">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">{copy.sponsors.eyebrow}</p>
-      <h2>{copy.sponsors.wallTitle}</h2>
-    </div>
-    <div class="wall">
-      {sponsors.map((s) => (
-        <a class="wall-item" href={s.data.url || pagePath(lang, "sponsors")} rel={s.data.url ? "noopener" : undefined}>
-          {s.data.logo ? <img class="sponsor-logo" src={withBase(s.data.logo)} alt={s.data.name} /> : <strong>{s.data.name}</strong>}
-          <strong>{s.data.name}</strong>
-          <p class="muted-sm">{pick(lang, s.data.tierLabel_en, s.data.tierLabel_es)}</p>
-        </a>
-      ))}
-    </div>
-    <p style="margin-top:2rem">
-      <a class="btn btn-dark" href={pagePath(lang, "sponsors")}>{copy.sponsors.programCta}</a>
-    </p>
-  </div>
-</section>
-
-<section class="section skin-cream" id="about" style="background:var(--paper-2)">
-  <div class="wrap">
+<section class="home-identity skin-papel-rosa" id="about">
+  <div class="wrap-wide">
     <p class="eyebrow reveal">{copy.about.eyebrow}</p>
     <h2 class="reveal">{copy.about.missionTitle}</h2>
     <p class="lede reveal">{copy.about.missionBody}</p>
-    <p class="pending-note">{copy.about.proposedNote}</p>
-    <p style="margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:0.8rem">
+    <p class="pending-note reveal">{copy.about.proposedNote}</p>
+
+    <div class="identity-impact" id="impact">
+      <div class="section-head reveal">
+        <p class="eyebrow">{copy.impact.eyebrow}</p>
+        <h2>{copy.impact.title}</h2>
+        <p class="lede">{copy.impact.body}</p>
+      </div>
+      <div class="impact-grid">
+        <div class="stat reveal">
+          <strong>2019</strong>
+          <span>{copy.impact.sinceLabel}</span>
+        </div>
+        <div class="stat reveal">
+          <strong>{documented}</strong>
+          <span>{copy.impact.eventsLabel}</span>
+        </div>
+        <div class="stat reveal">
+          <strong>{partners.length}</strong>
+          <span>{copy.impact.partnersLabel}</span>
+        </div>
+        <div class="stat reveal">
+          <strong>{copy.impact.languagesValue}</strong>
+          <span>{copy.impact.languagesLabel}</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:3.2rem;display:flex;flex-wrap:wrap;gap:0.8rem">
       <a class="btn btn-dark" href={pagePath(lang, "about")}>{copy.nav.about}</a>
       <a class="btn btn-ghost" href={pagePath(lang, "board")}>{copy.trust.boardCta}</a>
       <a class="btn btn-ghost" href={pagePath(lang, "contact")}>{copy.nav.contact}</a>
