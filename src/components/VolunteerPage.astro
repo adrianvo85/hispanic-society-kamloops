@@ -17,6 +17,7 @@ const benefits = [
   { title: copy.volunteer.benefit5Title, body: copy.volunteer.benefit5Body },
 ];
 ---
+<div class="page-accent page-volunteer">
 <section class="page-hero skin-maya">
   <div class="wrap">
     <p class="eyebrow">{copy.volunteer.eyebrow}</p>
@@ -105,3 +106,4 @@ const benefits = [
     <ContactForm lang={lang} kind="volunteer" roles={roles.map((r) => ({ value: r.data.slug, label: pick(lang, r.data.title_en, r.data.title_es) }))} />
   </div>
 </section>
+</div>
