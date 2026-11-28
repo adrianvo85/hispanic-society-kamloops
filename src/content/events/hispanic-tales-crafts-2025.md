@@ -4,8 +4,8 @@ status: past
 placeholder: false
 title_en: Hispanic Tales & Crafts
 title_es: Cuentos y manualidades hispanas
-subtitle_en: With Literacy in Kamloops — free drop-in
-subtitle_es: Con Literacy in Kamloops — entrada libre
+subtitle_en: With Literacy in Kamloops, free drop-in
+subtitle_es: Con Literacy in Kamloops, entrada libre
 date: 2025-02-01
 startTime: "11:00"
 endTime: "13:00"
