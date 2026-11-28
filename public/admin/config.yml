@@ -31,6 +31,8 @@ collections:
           - { name: instagramUrl, label: Instagram URL, widget: string }
           - { name: instagramHandle, label: Instagram handle, widget: string }
           - { name: zeffyDonateUrl, label: "Zeffy donation URL (leave blank until it exists)", widget: string, required: false }
+          - { name: zeffySponsorUrl, label: "Zeffy sponsorship shop URL", widget: string, required: false }
+          - { name: zeffyShopUrl, label: "Zeffy Society shop URL", widget: string, required: false }
           - { name: formspreeVolunteer, label: Formspree volunteer form URL, widget: string }
           - { name: formspreeSponsor, label: Formspree sponsor form URL, widget: string }
           - { name: googleFormVolunteer, label: Google Form volunteer URL (optional), widget: string, required: false }

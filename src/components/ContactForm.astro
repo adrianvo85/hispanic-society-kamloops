@@ -26,7 +26,7 @@ const subject =
   kind === "sponsor" ? "Sponsorship interest — Hispanic Society of Kamloops" :
   kind === "dance" ? "I want to dance — Alma Latina" :
   kind === "book" ? "Book Alma Latina — booking enquiry" :
-  kind === "artisan" ? "Artisan listing application — Hispanic Society of Kamloops" :
+  kind === "artisan" ? "Marketplace listing application — Hispanic Society of Kamloops" :
   "Website message — Hispanic Society of Kamloops";
 const mailto = `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;
 const title =
@@ -50,13 +50,26 @@ const cities = [
   { value: "Penticton", label: a.cityPenticton },
   { value: "Salmon Arm", label: a.citySalmonArm },
 ];
-const categories = [
+const productCategories = [
   { name: "category_textiles", label: a.catTextiles },
   { name: "category_jewelry", label: a.catJewelry },
   { name: "category_ceramics", label: a.catCeramics },
   { name: "category_food", label: a.catFood },
   { name: "category_art", label: a.catArt },
   { name: "category_crafts", label: a.catCrafts },
+];
+const businessCategories = [
+  { name: "biz_food", label: a.bizFood },
+  { name: "biz_retail", label: a.bizRetail },
+  { name: "biz_professional", label: a.bizProfessional },
+];
+const serviceCategories = [
+  { name: "svc_education", label: a.svcEducation },
+  { name: "svc_beauty", label: a.svcBeauty },
+  { name: "svc_home", label: a.svcHome },
+  { name: "svc_professional", label: a.svcProfessional },
+  { name: "svc_events", label: a.svcEvents },
+  { name: "svc_health", label: a.svcHealth },
 ];
 ---
 <div>
@@ -71,8 +84,18 @@ const categories = [
   <form class:list={["stack", kind === "artisan" && "form-artisan"]} method="POST" action={pending ? mailto : action} style="margin-top:1rem" data-artisan-form={kind === "artisan" ? "true" : undefined}>
     {kind === "artisan" ? (
       <>
+        <label>
+          {a.listingType}
+          <select name="listing_type" required data-listing-type>
+            <option value="">{a.listingTypeChoose}</option>
+            <option value="business">{a.typeBusiness}</option>
+            <option value="artisan">{a.typeArtisan}</option>
+            <option value="service">{a.typeService}</option>
+          </select>
+        </label>
+        <p class="form-error" data-listing-error hidden>{a.listingTypeRequired}</p>
         <label>{a.name}<input name="name" required autocomplete="name" /></label>
-        <label>{a.business}<input name="business" required /></label>
+        <label>{a.listingName}<input name="listing_name" required /></label>
         <label>
           {a.city}
           <select name="city" data-other-select required>
@@ -85,33 +108,91 @@ const categories = [
           <input name="city_other" data-other-input autocomplete="address-level2" />
         </label>
         <label>{a.heritage}<input name="heritage" required /></label>
-        <fieldset class="choice-set" data-category-set>
-          <legend>{a.categories}</legend>
-          {categories.map((c) => (
+
+        <div data-for-type="business" hidden>
+          <fieldset class="choice-set" data-category-set="business">
+            <legend>{a.bizCategories}</legend>
+            {businessCategories.map((c) => (
+              <label class="check">
+                <input type="checkbox" name={c.name} value="yes" />
+                <span>{c.label}</span>
+              </label>
+            ))}
             <label class="check">
-              <input type="checkbox" name={c.name} value="yes" />
-              <span>{c.label}</span>
+              <input type="checkbox" name="biz_other" value="yes" data-other-check />
+              <span>{a.bizOther}</span>
             </label>
-          ))}
-          <label class="check">
-            <input type="checkbox" name="category_other" value="yes" data-other-check />
-            <span>{a.catOther}</span>
+            <label class="field-other" hidden>
+              {a.catOtherSpecify}
+              <input name="biz_other_text" data-other-input autocomplete="off" />
+            </label>
+          </fieldset>
+        </div>
+
+        <div data-for-type="artisan" hidden>
+          <fieldset class="choice-set" data-category-set="artisan">
+            <legend>{a.categories}</legend>
+            {productCategories.map((c) => (
+              <label class="check">
+                <input type="checkbox" name={c.name} value="yes" />
+                <span>{c.label}</span>
+              </label>
+            ))}
+            <label class="check">
+              <input type="checkbox" name="category_other" value="yes" data-other-check />
+              <span>{a.catOther}</span>
+            </label>
+            <label class="field-other" hidden>
+              {a.catOtherSpecify}
+              <input name="category_other_text" data-other-input autocomplete="off" />
+            </label>
+          </fieldset>
+        </div>
+
+        <div data-for-type="service" hidden>
+          <fieldset class="choice-set" data-category-set="service">
+            <legend>{a.svcCategories}</legend>
+            {serviceCategories.map((c) => (
+              <label class="check">
+                <input type="checkbox" name={c.name} value="yes" />
+                <span>{c.label}</span>
+              </label>
+            ))}
+            <label class="check">
+              <input type="checkbox" name="svc_other" value="yes" data-other-check />
+              <span>{a.svcOther}</span>
+            </label>
+            <label class="field-other" hidden>
+              {a.catOtherSpecify}
+              <input name="svc_other_text" data-other-input autocomplete="off" />
+            </label>
+          </fieldset>
+          <label>
+            {a.serviceArea}
+            <input name="service_area" data-required-when-visible />
+            <span class="field-hint">{a.serviceAreaHint}</span>
           </label>
-          <label class="field-other" hidden>
-            {a.catOtherSpecify}
-            <input name="category_other_text" data-other-input autocomplete="off" />
-          </label>
-        </fieldset>
+        </div>
+
         <p class="form-error" data-category-error hidden>{a.categoryRequired}</p>
         <label>
           {a.description}
           <textarea name="description" required rows="5"></textarea>
         </label>
-        <label>
-          {a.priceRange}
-          <input name="price_range" required />
-          <span class="field-hint">{a.priceHint}</span>
-        </label>
+        <div data-for-type="artisan business" hidden>
+          <label>
+            {a.priceRange}
+            <input name="price_range" data-required-when-visible />
+            <span class="field-hint">{a.priceHint}</span>
+          </label>
+        </div>
+        <div data-for-type="service" hidden>
+          <label>
+            {a.rates}
+            <input name="typical_rates" data-required-when-visible />
+            <span class="field-hint">{a.ratesHint}</span>
+          </label>
+        </div>
         <label>
           {a.photos}
           <textarea name="photo_links" required rows="3"></textarea>
@@ -119,13 +200,25 @@ const categories = [
         </label>
         <label>{a.email}<input type="email" name="email" required autocomplete="email" /></label>
         <label>{a.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
-        <fieldset class="choice-set" data-sell-set>
-          <legend>{a.howSellLabel}</legend>
-          <label class="check"><input type="checkbox" name="sell_pickup" value="yes" /><span>{a.sellPickup}</span></label>
-          <label class="check"><input type="checkbox" name="sell_delivery" value="yes" /><span>{a.sellDelivery}</span></label>
-          <label class="check"><input type="checkbox" name="sell_shipping" value="yes" /><span>{a.sellShipping}</span></label>
-        </fieldset>
-        <p class="form-error" data-sell-error hidden>{a.sellRequired}</p>
+        <div data-for-type="business artisan" hidden>
+          <fieldset class="choice-set" data-sell-set>
+            <legend>{a.howSellLabel}</legend>
+            <label class="check"><input type="checkbox" name="sell_pickup" value="yes" /><span>{a.sellPickup}</span></label>
+            <label class="check"><input type="checkbox" name="sell_delivery" value="yes" /><span>{a.sellDelivery}</span></label>
+            <label class="check"><input type="checkbox" name="sell_shipping" value="yes" /><span>{a.sellShipping}</span></label>
+          </fieldset>
+          <p class="form-error" data-sell-error hidden>{a.sellRequired}</p>
+        </div>
+        <div data-for-type="service" hidden>
+          <fieldset class="choice-set" data-offer-set>
+            <legend>{a.howOfferLabel}</legend>
+            <label class="check"><input type="checkbox" name="offer_at_mine" value="yes" /><span>{a.offerAtMine}</span></label>
+            <label class="check"><input type="checkbox" name="offer_at_client" value="yes" /><span>{a.offerAtClient}</span></label>
+            <label class="check"><input type="checkbox" name="offer_online" value="yes" /><span>{a.offerOnline}</span></label>
+            <label class="check"><input type="checkbox" name="offer_community" value="yes" /><span>{a.offerCommunity}</span></label>
+          </fieldset>
+          <p class="form-error" data-offer-error hidden>{a.offerRequired}</p>
+        </div>
         <label class="check check-agree">
           <input type="checkbox" name="agree_share" value="yes" required />
           <span>{a.agreeShare}</span>
@@ -249,6 +342,32 @@ const categories = [
       input.required = on;
       if (!on) input.value = "";
     }
+    function syncListingType(form, type) {
+      form.dataset.listingType = type || "";
+      form.querySelectorAll("[data-for-type]").forEach(function (el) {
+        const types = (el.getAttribute("data-for-type") || "").split(/\s+/);
+        const on = type && types.indexOf(type) !== -1;
+        el.hidden = !on;
+        el.querySelectorAll("input, select, textarea").forEach(function (input) {
+          if (input.hasAttribute("data-required-when-visible")) {
+            input.required = !!on;
+            if (!on) input.value = "";
+          }
+          if (!on && input.type === "checkbox") input.checked = false;
+        });
+        if (!on) {
+          const other = el.querySelector(".field-other");
+          if (other) other.hidden = true;
+        }
+      });
+      const subject = form.querySelector('input[name="_subject"]');
+      if (subject) {
+        const label = type === "business" ? "Business" : type === "service" ? "Service" : type === "artisan" ? "Artisan product" : "Marketplace";
+        subject.value = "Marketplace listing application (" + label + ") — Hispanic Society of Kamloops";
+      }
+      const typeSelect = form.querySelector("[data-listing-type]");
+      if (typeSelect && type && typeSelect.value !== type) typeSelect.value = type;
+    }
     document.addEventListener("change", function (event) {
       const role = event.target && event.target.closest && event.target.closest("[data-role-select]");
       if (role) syncRole(role);
@@ -256,22 +375,54 @@ const categories = [
       if (sel) syncSelectOther(sel);
       const check = event.target && event.target.closest && event.target.closest("[data-other-check]");
       if (check) syncCheckOther(check);
+      const listing = event.target && event.target.closest && event.target.closest("[data-listing-type]");
+      if (listing) syncListingType(listing.closest("form"), listing.value);
     });
     document.querySelectorAll("[data-role-select]").forEach(syncRole);
     document.querySelectorAll("[data-other-select]").forEach(syncSelectOther);
     document.querySelectorAll("[data-other-check]").forEach(syncCheckOther);
 
+    document.querySelectorAll("[data-preselect-listing]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const type = link.getAttribute("data-preselect-listing");
+        const form = document.querySelector("[data-artisan-form]");
+        if (form && type) syncListingType(form, type);
+      });
+    });
+    const initialType = (function () {
+      const fromQuery = /(?:\?|&)type=(business|artisan|service)/.exec(window.location.search);
+      const fromHash = /[?&]type=(business|artisan|service)/.exec(window.location.hash);
+      return (fromQuery && fromQuery[1]) || (fromHash && fromHash[1]) || "";
+    })();
     document.querySelectorAll("[data-artisan-form]").forEach(function (form) {
+      if (initialType) syncListingType(form, initialType);
       form.addEventListener("submit", function (event) {
-        const cats = form.querySelectorAll("[data-category-set] input[type='checkbox']");
-        const sells = form.querySelectorAll("[data-sell-set] input[type='checkbox']");
+        const typeSelect = form.querySelector("[data-listing-type]");
+        const type = typeSelect ? typeSelect.value : "";
+        const typeErr = form.querySelector("[data-listing-error]");
+        if (typeErr) typeErr.hidden = !!type;
+        if (!type) {
+          event.preventDefault();
+          return;
+        }
+        const catSet = form.querySelector("[data-category-set='" + type + "']");
+        const cats = catSet ? catSet.querySelectorAll("input[type='checkbox']") : [];
         const catOk = Array.prototype.some.call(cats, function (el) { return el.checked; });
-        const sellOk = Array.prototype.some.call(sells, function (el) { return el.checked; });
         const catErr = form.querySelector("[data-category-error]");
-        const sellErr = form.querySelector("[data-sell-error]");
         if (catErr) catErr.hidden = catOk;
-        if (sellErr) sellErr.hidden = sellOk;
-        if (!catOk || !sellOk) event.preventDefault();
+        let extraOk = true;
+        if (type === "service") {
+          const offers = form.querySelectorAll("[data-offer-set] input[type='checkbox']");
+          extraOk = Array.prototype.some.call(offers, function (el) { return el.checked; });
+          const offerErr = form.querySelector("[data-offer-error]");
+          if (offerErr) offerErr.hidden = extraOk;
+        } else {
+          const sells = form.querySelectorAll("[data-sell-set] input[type='checkbox']");
+          extraOk = Array.prototype.some.call(sells, function (el) { return el.checked; });
+          const sellErr = form.querySelector("[data-sell-error]");
+          if (sellErr) sellErr.hidden = extraOk;
+        }
+        if (!catOk || !extraOk) event.preventDefault();
       });
     });
   })();
