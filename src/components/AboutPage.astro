@@ -35,7 +35,7 @@ const posters = [
   { src: "/images/gallery/dia-de-las-madres-2026.webp", en: "Día de las Madres 2026 poster, 9 May.", es: "Afiche del Día de las Madres 2026, 9 de mayo.", credit: "Hispanic Society of Kamloops / Zeffy" },
   { src: "/images/gallery/dia-de-las-madres-2025.webp", en: "Día de las Madres 2025 poster.", es: "Afiche del Día de las Madres 2025.", credit: "Hispanic Society of Kamloops / Zeffy" },
   { src: "/images/gallery/dia-del-padre-2026.webp", en: "Father's Day 2026 poster.", es: "Afiche del Día del Padre 2026.", credit: "Hispanic Society of Kamloops / Zeffy" },
-  { src: "/images/gallery/rosca-de-reyes-2024.webp", en: "Rosca de Reyes, 6 January 2024 — sold out poster.", es: "Rosca de Reyes, 6 de enero de 2024 — afiche de cupo agotado.", credit: "Hispanic Society of Kamloops (former website)" },
+  { src: "/images/gallery/rosca-de-reyes-2024.webp", en: "Rosca de Reyes, 6 January 2024, sold out poster.", es: "Rosca de Reyes, 6 de enero de 2024, afiche de cupo agotado.", credit: "Hispanic Society of Kamloops (former website)" },
 ];
 
 ---
@@ -105,7 +105,7 @@ const posters = [
       {posters.map((g) => (
         <figure>
           <img src={withBase(g.src)} alt={lang === "es" ? g.es : g.en} />
-          <figcaption class="stock-caption">{lang === "es" ? g.es : g.en} — {g.credit}</figcaption>
+          <figcaption class="stock-caption">{lang === "es" ? g.es : g.en} · {g.credit}</figcaption>
         </figure>
       ))}
     </div>
