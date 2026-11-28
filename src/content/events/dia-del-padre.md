@@ -21,8 +21,8 @@ age_es: Todas las edades
 hero: /images/gallery/dia-del-padre-2026.webp
 gallery:
   - src: /images/gallery/dia-del-padre-2026.webp
-    alt_en: Father's Day poster — a hand holding a letter board that reads Happy Father's Day.
-    alt_es: Afiche del Día del Padre — una mano sostiene un tablero que dice Happy Father's Day.
+    alt_en: Father's Day poster, a hand holding a letter board that reads Happy Father's Day.
+    alt_es: Afiche del Día del Padre, una mano sostiene un tablero que dice Happy Father's Day.
     credit: Hispanic Society of Kamloops / Zeffy
 
 featured: false

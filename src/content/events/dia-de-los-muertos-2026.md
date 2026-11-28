@@ -4,8 +4,8 @@ status: past
 placeholder: false
 title_en: Día de los Muertos Celebration
 title_es: Celebración del Día de los Muertos
-subtitle_en: With Kamloops Museum and Archives — free
-subtitle_es: Con Kamloops Museum and Archives — entrada libre
+subtitle_en: With Kamloops Museum and Archives, free
+subtitle_es: Con Kamloops Museum and Archives, entrada libre
 date: 2026-10-31
 startTime: "10:00"
 endTime: "13:00"
