@@ -7,6 +7,7 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
 ---
+<div class="page-accent page-contact">
 <section class="page-hero skin-navy">
   <div class="wrap">
     <p class="eyebrow">{copy.contact.eyebrow}</p>
@@ -32,3 +33,4 @@ const copy = t(lang);
     section .wrap { grid-template-columns: 1fr !important; }
   }
 </style>
+</div>
