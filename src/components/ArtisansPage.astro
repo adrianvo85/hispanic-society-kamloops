@@ -1,0 +1,91 @@
+---
+import { t } from "../lib/i18n";
+import type { Lang } from "../lib/paths";
+import ContactForm from "./ContactForm.astro";
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const copy = t(lang);
+const a = copy.artisans;
+const steps = [
+  { title: a.how1Title, body: a.how1Body },
+  { title: a.how2Title, body: a.how2Body },
+  { title: a.how3Title, body: a.how3Body },
+  { title: a.how4Title, body: a.how4Body },
+  { title: a.how5Title, body: a.how5Body },
+];
+---
+<section class="page-hero skin-navy">
+  <div class="wrap">
+    <p class="eyebrow">{a.eyebrow}</p>
+    <h1>{a.title}</h1>
+    <p class="lede">{a.subtitle}</p>
+    <p>{a.intro}</p>
+    <p class="note">{a.shareNote}</p>
+    <p style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.8rem">
+      <a class="btn btn-solid" href="#apply">{a.applyCta}</a>
+    </p>
+  </div>
+</section>
+
+<section class="section skin-cream" id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{a.eyebrow}</p>
+      <h2 class="section-title">{a.shopAreaTitle}</h2>
+    </div>
+    <div class="shop-cards">
+      <article class="culture-card shop-card">
+        <h3>{a.shopArtisansTitle}</h3>
+        <p>{a.shopArtisansBody}</p>
+        <p class="card-actions">
+          <a class="btn btn-dark" href="#apply">{a.shopArtisansCta}</a>
+        </p>
+      </article>
+      <article class="culture-card shop-card shop-card-soon" aria-disabled="true">
+        <span class="coming-soon">{a.comingSoon}</span>
+        <h3>{a.shopSocietyTitle}</h3>
+        <p>{a.shopSocietyBody}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section skin-artesano">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">{a.howTitle}</h2>
+    </div>
+    <ol class="how-steps">
+      {steps.map((s, i) => (
+        <li class="objective-card how-step">
+          <span class="how-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section skin-cream" id="featured">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">{a.featuredTitle}</h2>
+    </div>
+    <div class="artisans-grid" data-featured-artisans>
+      <article class="artisans-empty">
+        <h3>{a.featuredEmptyTitle}</h3>
+        <p>{a.featuredEmpty}</p>
+        <p class="card-actions">
+          <a class="btn btn-dark" href="#apply">{a.applyCta}</a>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section skin-talavera" id="apply">
+  <div class="wrap">
+    <ContactForm lang={lang} kind="artisan" />
+  </div>
+</section>

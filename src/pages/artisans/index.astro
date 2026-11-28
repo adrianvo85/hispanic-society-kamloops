@@ -1,0 +1,9 @@
+---
+import Base from "../../layouts/Base.astro";
+import View from "../../components/ArtisansPage.astro";
+import { pagePath } from "../../lib/paths";
+import { t } from "../../lib/i18n";
+---
+<Base lang="en" title={t("en").artisans.title} currentPath={pagePath("en", "artisans")} description={t("en").seo.artisans}>
+  <View lang="en" />
+</Base>
