@@ -3,9 +3,7 @@ import ContactForm from "./ContactForm.astro";
 import PapelPicado from "./PapelPicado.astro";
 import { t, pick } from "../lib/i18n";
 import { pagePath, type Lang } from "../lib/paths";
-import { donateHref, donateRel, donateTarget } from "../lib/donate";
 import { getCollection } from "astro:content";
-import settings from "../content/site/settings.json";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
@@ -21,7 +19,6 @@ const costs = [
   { amount: 250, text: copy.dance.cost250 },
   { amount: 500, text: copy.dance.cost500 },
 ];
-const supportDonateHref = donateHref(lang, `mailto:${settings.email}?subject=${encodeURIComponent("Donation for Alma Latina")}`);
 const whys = [
   { t: copy.dance.why1Title, b: copy.dance.why1Body },
   { t: copy.dance.why2Title, b: copy.dance.why2Body },
@@ -109,7 +106,7 @@ const whys = [
     <p class="lede">{copy.donate.almaBody}</p>
     <div class="amounts">
       {costs.map((c) => (
-        <a class="amount" href={supportDonateHref} rel={donateRel()} target={donateTarget()} style="max-width:22rem">
+        <a class="amount" href={pagePath(lang, "donate")} style="max-width:22rem">
           <strong>${c.amount}</strong>
           <span>CAD</span>
           <p class="muted-sm" style="margin-top:0.8rem;text-transform:none;letter-spacing:0;font-family:var(--font-sans)">{c.text}</p>

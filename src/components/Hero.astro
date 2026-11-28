@@ -2,7 +2,7 @@
 import PageHeroFx from "./PageHeroFx.astro";
 import { t } from "../lib/i18n";
 import { pagePath, withBase, type Lang } from "../lib/paths";
-import { donateHref, donateRel, donateTarget } from "../lib/donate";
+import { donateHref } from "../lib/donate";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
@@ -39,7 +39,7 @@ const copy = t(lang);
       <a class="btn btn-solid" href={pagePath(lang, "volunteer")}>{copy.hero.joinFamily}</a>
       <a class="btn btn-jade" href={pagePath(lang, "dance")}>{copy.hero.comeDance}</a>
       <a class="btn btn-events" href={pagePath(lang, "events")}>{copy.hero.watchEvents}</a>
-      <a class="btn btn-donate" href={donateHref(lang)} rel={donateRel()} target={donateTarget()}>
+      <a class="btn btn-donate" href={donateHref(lang)}>
         <svg class="btn-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.1 21.35 10.6 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.6 11.5l-1.3 1.35Z"/></svg>
         {copy.hero.donate}
       </a>

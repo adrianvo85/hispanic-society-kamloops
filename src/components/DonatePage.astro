@@ -2,12 +2,18 @@
 import PageHeroFx from "./PageHeroFx.astro";
 import { t } from "../lib/i18n";
 import { pagePath, type Lang } from "../lib/paths";
-import { ZEFFY_URL, donateHref, donateRel, donateTarget } from "../lib/donate";
+import { ZEFFY_URL, zeffyDonateHref, zeffyDonateRel, zeffyDonateTarget } from "../lib/donate";
 import settings from "../content/site/settings.json";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
-
+const zeffyHref = zeffyDonateHref(`mailto:${settings.email}?subject=Donation`);
+const funds = [
+  { t: copy.donate.fund1Title, b: copy.donate.fund1Body },
+  { t: copy.donate.fund2Title, b: copy.donate.fund2Body },
+  { t: copy.donate.fund3Title, b: copy.donate.fund3Body },
+  { t: copy.donate.fund4Title, b: copy.donate.fund4Body },
+];
 ---
 <div class="page-accent page-donate">
 <section class="page-hero skin-navy themefx">
@@ -20,20 +26,46 @@ const copy = t(lang);
 </section>
 <section class="section skin-talavera">
   <div class="wrap">
+    <h2>{copy.donate.whyTitle}</h2>
+    <p class="lede">{copy.donate.whyBody}</p>
+
+    <h2 style="margin-top:3.2rem">{copy.donate.fundTitle}</h2>
+    <div class="objective-grid donate-fund-grid">
+      {funds.map((f) => (
+        <article class="objective-card">
+          <h3>{f.t}</h3>
+          <p>{f.b}</p>
+        </article>
+      ))}
+    </div>
+
     <div class="amounts">
       {copy.donate.amounts.map((n) => (
-        <a class="amount" href={donateHref(lang, `mailto:${settings.email}?subject=Donation%20$${n}`)} rel={donateRel()} target={donateTarget()}>
+        <a class="amount" href={zeffyHref || undefined} rel={zeffyDonateRel()} target={zeffyDonateTarget()}>
           <strong>${n}</strong><span>CAD</span>
         </a>
       ))}
     </div>
     {ZEFFY_URL ? (
-      <a class="btn btn-dark" href={ZEFFY_URL} rel={donateRel()} target={donateTarget()}>{copy.donate.cta}</a>
+      <a class="btn btn-donate" href={ZEFFY_URL} rel={zeffyDonateRel()} target={zeffyDonateTarget()}>
+        <svg class="btn-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.1 21.35 10.6 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.6 11.5l-1.3 1.35Z"/></svg>
+        {copy.donate.ctaNow}
+      </a>
     ) : (
       <p class="note">{copy.donate.pending} <a href={`mailto:${settings.email}`}>{settings.email}</a></p>
     )}
     <p class="note" style="margin-top:1.4rem">{copy.donate.zeffyFees}</p>
     <p class="note" style="margin-top:1.4rem">{copy.donate.invoiceNote}</p>
+
+    <div class="panel" style="margin-top:3.2rem">
+      <h2>{copy.donate.otherTitle}</h2>
+      <p>{copy.donate.otherBody}</p>
+      <p class="donate-other-actions" style="margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:0.8rem">
+        <a class="btn btn-dark" href={pagePath(lang, "volunteer")}>{copy.donate.otherVolunteer}</a>
+        <a class="btn btn-dark" href={pagePath(lang, "sponsors")}>{copy.donate.otherSponsor}</a>
+        <a class="btn btn-dark" href={pagePath(lang, "artisans")}>{copy.donate.otherShop}</a>
+      </p>
+    </div>
 
     <div class="panel" style="margin-top:3.2rem">
       <p class="eyebrow">{copy.donate.almaEyebrow}</p>
