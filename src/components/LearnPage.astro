@@ -1,4 +1,5 @@
 ---
+import PageHeroFx from "./PageHeroFx.astro";
 import { t } from "../lib/i18n";
 import { pagePath, type Lang } from "../lib/paths";
 interface Props { lang: Lang; }
@@ -10,9 +11,11 @@ const cards = [
   { title: copy.culture.card3Title, body: copy.culture.card3Body },
   { title: copy.culture.card4Title, body: copy.culture.card4Body },
 ];
+
 ---
 <div class="page-accent page-learn">
-<section class="page-hero skin-navy">
+<section class="page-hero skin-navy themefx">
+  <PageHeroFx theme="learn" />
   <div class="wrap">
     <p class="eyebrow">{copy.culture.eyebrow}</p>
     <h1>{copy.culture.title}</h1>

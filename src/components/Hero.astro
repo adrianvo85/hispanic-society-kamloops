@@ -1,10 +1,12 @@
 ---
+import PageHeroFx from "./PageHeroFx.astro";
 import { t } from "../lib/i18n";
 import { pagePath, withBase, type Lang } from "../lib/paths";
 import { donateHref, donateRel, donateTarget } from "../lib/donate";
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const copy = t(lang);
+
 ---
 <section class="hero">
   <div class="hero-media">
@@ -24,6 +26,7 @@ const copy = t(lang);
     <img class="poster" src={withBase("/videos/hero-poster.jpg")} alt="" data-hero-poster hidden />
   </div>
   <div class="hero-shade"></div>
+  <div class="home-hero-fx" aria-hidden="true"><PageHeroFx theme="home" /></div>
   <div class="hero-copy">
     <p class="hero-kicker">
       {copy.hero.kicker}
