@@ -4,8 +4,8 @@ status: past
 placeholder: false
 title_en: "Cinema Passport: The Settlers (Chile)"
 title_es: "Cinema Passport: Los colonos (Chile)"
-subtitle_en: With Kamloops Film Society — live music and food (cash only)
-subtitle_es: Con Kamloops Film Society — música en vivo y comida (solo efectivo)
+subtitle_en: With Kamloops Film Society, live music and food (cash only)
+subtitle_es: Con Kamloops Film Society, música en vivo y comida (solo efectivo)
 date: 2026-09-20
 startTime: "19:15"
 endTime: ""

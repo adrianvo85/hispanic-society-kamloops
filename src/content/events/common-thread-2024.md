@@ -26,7 +26,7 @@ dateNote_en: "The museum series ran from autumn 2024 into February 2025. The spe
 dateNote_es: "La serie del museo se realizó del otoño de 2024 a febrero de 2025. El mes exacto de la presentación de textiles de la sociedad está por confirmar. Una nota de CFJC del 4 de octubre de 2024 dice que la sociedad llevó vestidos típicos de México y Colombia. La sociedad no republica la foto de prensa de CFJC; se usa el enlace a la nota."
 ---
 
-A museum exhibition in which cultural communities shared textiles and dress. Other months featured Secwépemc (December 2024) and the Kamloops Chinese Cultural Association (January 2025). The Society contributed typical dresses from Mexico and Colombia, according to CFJC. Every fiesta has a story — come live it when the museum hosts us again.
+A museum exhibition in which cultural communities shared textiles and dress. Other months featured Secwépemc (December 2024) and the Kamloops Chinese Cultural Association (January 2025). The Society contributed typical dresses from Mexico and Colombia, according to CFJC. Every fiesta has a story. Come live it when the museum hosts us again.
 
 <!-- ES -->
 Una exposición del museo en la que comunidades culturales comparten textiles y vestuario. En otros meses participaron la nación Secwépemc (dic 2024) y la Kamloops Chinese Cultural Association (ene 2025). Según CFJC, la sociedad llevó vestidos típicos de México y Colombia. Cada fiesta tiene una historia: ven a vivirla cuando el museo nos reciba de nuevo.

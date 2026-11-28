@@ -22,12 +22,12 @@ const actionMap = {
 const action = actionMap[kind];
 const pending = action.includes("TODO");
 const subject =
-  kind === "volunteer" ? "Volunteer interest — Hispanic Society of Kamloops" :
-  kind === "sponsor" ? "Sponsorship interest — Hispanic Society of Kamloops" :
-  kind === "dance" ? "I want to dance — Alma Latina" :
-  kind === "book" ? "Book Alma Latina — booking enquiry" :
-  kind === "artisan" ? "Marketplace listing application — Hispanic Society of Kamloops" :
-  "Website message — Hispanic Society of Kamloops";
+  kind === "volunteer" ? "Volunteer interest, Hispanic Society of Kamloops" :
+  kind === "sponsor" ? "Sponsorship interest, Hispanic Society of Kamloops" :
+  kind === "dance" ? "I want to dance, Alma Latina" :
+  kind === "book" ? "Book Alma Latina, booking enquiry" :
+  kind === "artisan" ? "Marketplace listing application, Hispanic Society of Kamloops" :
+  "Website message, Hispanic Society of Kamloops";
 const mailto = `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;
 const title =
   kind === "volunteer" ? copy.volunteer.formTitle :
@@ -363,7 +363,7 @@ const serviceCategories = [
       const subject = form.querySelector('input[name="_subject"]');
       if (subject) {
         const label = type === "business" ? "Business" : type === "service" ? "Service" : type === "artisan" ? "Artisan product" : "Marketplace";
-        subject.value = "Marketplace listing application (" + label + ") — Hispanic Society of Kamloops";
+        subject.value = "Marketplace listing application (" + label + "), Hispanic Society of Kamloops";
       }
       const typeSelect = form.querySelector("[data-listing-type]");
       if (typeSelect && type && typeSelect.value !== type) typeSelect.value = type;

@@ -5,7 +5,7 @@ placeholder: false
 title_en: Rosca de Reyes
 title_es: Rosca de Reyes
 subtitle_en: Sold out community gathering
-subtitle_es: Encuentro comunitario — cupo agotado
+subtitle_es: Encuentro comunitario, cupo agotado
 date: 2024-01-06
 startTime: "19:00"
 endTime: ""
