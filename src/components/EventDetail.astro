@@ -13,7 +13,10 @@ const d = event.data;
 const copy = t(lang);
 const title = pick(lang, d.title_en, d.title_es);
 const sub = pick(lang, d.subtitle_en, d.subtitle_es);
-const body = splitBody(event.body || "", lang);
+const hasDescription = Boolean(d.description_en || d.description_es);
+const body = hasDescription
+  ? (lang === "es" ? (d.description_es || d.description_en) : (d.description_en || d.description_es)).trim()
+  : splitBody(event.body || "", lang);
 const dateLabel = formatDate(d.date, lang);
 const timeLabel = [d.startTime && formatTime(d.startTime, lang), d.endTime && formatTime(d.endTime, lang)].filter(Boolean).join(" – ");
 const note = pick(lang, d.dateNote_en || "", d.dateNote_es || "");

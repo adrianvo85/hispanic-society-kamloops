@@ -22,9 +22,8 @@ hero: ""
 gallery: []
 featured: false
 source: kamloops-film-society
+description_en: |-
+  The Society partnered with the Kamloops Film Society's Cinema Passport series for the Chilean film The Settlers, with a Chilean live music showcase and handmade traditional food available to purchase (cash only). The Film Society listed the partner as Sociedad Hispana de Kamloops / Hispanic Society of Kamloops.
+description_es: |-
+  La sociedad copresentó, con la serie Cinema Passport de Kamloops Film Society, la película chilena The Settlers (Los colonos), con música chilena en vivo y comida tradicional artesanal a la venta (solo efectivo). La Film Society la nombró como Sociedad Hispana de Kamloops / Hispanic Society of Kamloops.
 ---
-
-The Society partnered with the Kamloops Film Society's Cinema Passport series for the Chilean film The Settlers, with a Chilean live music showcase and handmade traditional food available to purchase (cash only). The Film Society listed the partner as Sociedad Hispana de Kamloops / Hispanic Society of Kamloops.
-
-<!-- ES -->
-La sociedad copresentó, con la serie Cinema Passport de Kamloops Film Society, la película chilena The Settlers (Los colonos), con música chilena en vivo y comida tradicional artesanal a la venta (solo efectivo). La Film Society la nombró como Sociedad Hispana de Kamloops / Hispanic Society of Kamloops.

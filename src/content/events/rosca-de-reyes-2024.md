@@ -26,9 +26,8 @@ gallery:
     credit: Hispanic Society of Kamloops (former website)
 featured: false
 source: former-website
+description_en: |-
+  Hot chocolate, coffee, and rosca. Tradition says that whoever finds the little figurine invites tamales on 2 February. Admission was $2 per person. The gathering was sold out. Come with family, bring your appetite.
+description_es: |-
+  Chocolate caliente, café y rosca. La tradición dice que quien saque el muñequito invita los tamales el 2 de febrero. Entrada de $2 por persona. El cupo se agotó. Ven en familia, trae hambre.
 ---
-
-Hot chocolate, coffee, and rosca. Tradition says that whoever finds the little figurine invites tamales on 2 February. Admission was $2 per person. The gathering was sold out. Come with family, bring your appetite.
-
-<!-- ES -->
-Chocolate caliente, café y rosca. La tradición dice que quien saque el muñequito invita los tamales el 2 de febrero. Entrada de $2 por persona. El cupo se agotó. Ven en familia, trae hambre.

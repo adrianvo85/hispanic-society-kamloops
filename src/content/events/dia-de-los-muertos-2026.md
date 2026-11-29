@@ -27,9 +27,8 @@ gallery:
 
 featured: true
 source: museum
+description_en: |-
+  A free, all-ages celebration of Día de los Muertos with the Hispanic Society of Kamloops on site at Kamloops Museum and Archives. The museum advertised music, crafts, and learning about this joyful holiday that helps families honour their ancestors. Registration was directed to Kamloops.ca/Register.
+description_es: |-
+  Celebración gratuita, para todas las edades, del Día de los Muertos con la Hispanic Society of Kamloops en Kamloops Museum and Archives. El museo anunció música, manualidades y un espacio para conocer esta festividad que ayuda a las familias a honrar a sus ancestros. La inscripción se hizo por Kamloops.ca/Register.
 ---
-
-A free, all-ages celebration of Día de los Muertos with the Hispanic Society of Kamloops on site at Kamloops Museum and Archives. The museum advertised music, crafts, and learning about this joyful holiday that helps families honour their ancestors. Registration was directed to Kamloops.ca/Register.
-
-<!-- ES -->
-Celebración gratuita, para todas las edades, del Día de los Muertos con la Hispanic Society of Kamloops en Kamloops Museum and Archives. El museo anunció música, manualidades y un espacio para conocer esta festividad que ayuda a las familias a honrar a sus ancestros. La inscripción se hizo por Kamloops.ca/Register.

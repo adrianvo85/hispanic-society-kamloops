@@ -1,4 +1,5 @@
 import type { Lang } from "./paths";
+import home from "../content/site/home.json";
 
 const en = {
   siteTitle: "Hispanic Society of Kamloops",
@@ -1068,7 +1069,43 @@ const es: Dict = {
   },
 };
 
-export const messages: Record<Lang, Dict> = { en, es };
+// Home page texts that board members edit in the admin panel (/admin/).
+// They live in src/content/site/home.json and replace the defaults above.
+function applyHomeTexts(dict: Dict, lang: Lang): Dict {
+  const h = home as Record<string, string>;
+  const v = (key: string, fallback: string) => {
+    const value = h[`${key}_${lang}`];
+    return typeof value === "string" && value.trim() ? value : fallback;
+  };
+  return {
+    ...dict,
+    hero: {
+      ...dict.hero,
+      welcome: v("welcome", dict.hero.welcome),
+      headline: v("headline", dict.hero.headline),
+      lede: v("intro", dict.hero.lede),
+    },
+    manifesto: {
+      ...dict.manifesto,
+      line1: v("visionLine1", dict.manifesto.line1),
+      line2: v("visionLine2", dict.manifesto.line2),
+      line3: v("visionLine3", dict.manifesto.line3),
+      body: v("visionBody", dict.manifesto.body),
+    },
+    about: {
+      ...dict.about,
+      missionTitle: v("missionTitle", dict.about.missionTitle),
+      missionBody: v("missionBody", dict.about.missionBody),
+    },
+    impact: {
+      ...dict.impact,
+      title: v("impactTitle", dict.impact.title),
+      body: v("impactBody", dict.impact.body),
+    },
+  };
+}
+
+export const messages: Record<Lang, Dict> = { en: applyHomeTexts(en, "en"), es: applyHomeTexts(es, "es") };
 
 export function t(lang: Lang): Dict {
   return messages[lang];

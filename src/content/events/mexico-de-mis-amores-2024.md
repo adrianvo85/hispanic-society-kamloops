@@ -22,9 +22,8 @@ hero: ""
 gallery: []
 featured: false
 source: infonews
+description_en: |-
+  A gala of music and dance in benefit of Kamloops Hospice and the Hispanic Society of Kamloops, listed by iNFOnews for 9 March 2024 at 814 Lorne Street. Whether Alma Latina performed is still to be confirmed by the Society. No Society poster from the delivery package is available for this event.
+description_es: |-
+  Una gala de música y baile a beneficio de Kamloops Hospice y la Sociedad Hispana de Kamloops, listada por iNFOnews para el 9 de marzo de 2024 en 814 Lorne Street. Falta confirmar con la sociedad si Alma Latina participó. No hay afiche de la sociedad en el paquete de entrega para este evento.
 ---
-
-A gala of music and dance in benefit of Kamloops Hospice and the Hispanic Society of Kamloops, listed by iNFOnews for 9 March 2024 at 814 Lorne Street. Whether Alma Latina performed is still to be confirmed by the Society. No Society poster from the delivery package is available for this event.
-
-<!-- ES -->
-Una gala de música y baile a beneficio de Kamloops Hospice y la Sociedad Hispana de Kamloops, listada por iNFOnews para el 9 de marzo de 2024 en 814 Lorne Street. Falta confirmar con la sociedad si Alma Latina participó. No hay afiche de la sociedad en el paquete de entrega para este evento.

@@ -27,9 +27,8 @@ gallery:
 
 featured: true
 source: zeffy
+description_en: |-
+  A $25 ticketed Mother's Day gathering on Saturday 9 May 2026 at 10:00 a.m., with meal options described in Spanish on Zeffy. Held at 1180 Columbia St W, unit G117 (the published address of Pacific Taco). Ticket sales were closed by 26 November 2026.
+description_es: |-
+  Encuentro del Día de las Madres con boleto de $25 el sábado 9 de mayo de 2026 a las 10:00 a.m., con opciones de comida descritas en español en Zeffy. Se realizó en 1180 Columbia St W, local G117 (la dirección publicada de Pacific Taco). Las ventas ya estaban cerradas el 26 de noviembre de 2026.
 ---
-
-A $25 ticketed Mother's Day gathering on Saturday 9 May 2026 at 10:00 a.m., with meal options described in Spanish on Zeffy. Held at 1180 Columbia St W, unit G117 (the published address of Pacific Taco). Ticket sales were closed by 26 November 2026.
-
-<!-- ES -->
-Encuentro del Día de las Madres con boleto de $25 el sábado 9 de mayo de 2026 a las 10:00 a.m., con opciones de comida descritas en español en Zeffy. Se realizó en 1180 Columbia St W, local G117 (la dirección publicada de Pacific Taco). Las ventas ya estaban cerradas el 26 de noviembre de 2026.
