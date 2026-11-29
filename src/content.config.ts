@@ -38,6 +38,8 @@ const events = defineCollection({
     dateNote_en: z.string().optional().default(""),
     dateNote_es: z.string().optional().default(""),
     rsvpSubject: z.string().optional().default(""),
+    description_en: z.string().optional().default(""),
+    description_es: z.string().optional().default(""),
   }),
 });
 
