@@ -1,4 +1,5 @@
 ---
+import gallery from "../content/site/gallery.json";
 import PageHeroFx from "./PageHeroFx.astro";
 import { t, pick, splitBody } from "../lib/i18n";
 import { withBase, type Lang } from "../lib/paths";
@@ -27,16 +28,8 @@ const values = [
   { title: copy.about.val6Title, body: copy.about.val6Body },
 ];
 
-const posters = [
-  { src: "/images/gallery/agm-2026.webp", en: "Official poster for the Annual General Meeting (AGM) 2026. The listing date is Saturday, 28 November 2026, 7:30 p.m., at Kamloops Immigrant Services.", es: "Afiche oficial de la Asamblea General Anual (AGM) 2026. La fecha de la ficha es el sábado 28 de noviembre de 2026, a las 7:30 p.m., en Kamloops Immigrant Services.", credit: "Hispanic Society of Kamloops" },
-  { src: "/images/gallery/fiesta-latina-2026.webp", en: "Fiesta Latina 2026 poster, 24 October, O.L.P.H. Parish Centre.", es: "Afiche de Fiesta Latina 2026, 24 de octubre, O.L.P.H. Parish Centre.", credit: "Hispanic Society of Kamloops / Zeffy" },
-  { src: "/images/gallery/fiesta-latina-2025.webp", en: "Annual Fiesta Latina 2025 poster, 25 October, DoubleTree.", es: "Afiche de la Fiesta Latina anual 2025, 25 de octubre, DoubleTree.", credit: "Hispanic Society of Kamloops / Zeffy" },
-  { src: "/images/gallery/dia-de-los-muertos-2026.webp", en: "Día de los Muertos 2026 poster, Kamloops Museum and Archives.", es: "Afiche del Día de los Muertos 2026, Kamloops Museum and Archives.", credit: "Kamloops Museum and Archives" },
-  { src: "/images/gallery/dia-de-las-madres-2026.webp", en: "Día de las Madres 2026 poster, 9 May.", es: "Afiche del Día de las Madres 2026, 9 de mayo.", credit: "Hispanic Society of Kamloops / Zeffy" },
-  { src: "/images/gallery/dia-de-las-madres-2025.webp", en: "Día de las Madres 2025 poster.", es: "Afiche del Día de las Madres 2025.", credit: "Hispanic Society of Kamloops / Zeffy" },
-  { src: "/images/gallery/dia-del-padre-2026.webp", en: "Father's Day 2026 poster.", es: "Afiche del Día del Padre 2026.", credit: "Hispanic Society of Kamloops / Zeffy" },
-  { src: "/images/gallery/rosca-de-reyes-2024.webp", en: "Rosca de Reyes, 6 January 2024, sold out poster.", es: "Rosca de Reyes, 6 de enero de 2024, afiche de cupo agotado.", credit: "Hispanic Society of Kamloops (former website)" },
-];
+// Edited in the admin panel (/admin/), file src/content/site/gallery.json
+const posters = gallery.about.map((g) => ({ src: g.image, en: g.caption_en, es: g.caption_es || g.caption_en, credit: g.credit }));
 
 ---
 <div class="page-accent page-about">
@@ -105,7 +98,7 @@ const posters = [
       {posters.map((g) => (
         <figure>
           <img src={withBase(g.src)} alt={lang === "es" ? g.es : g.en} />
-          <figcaption class="stock-caption">{lang === "es" ? g.es : g.en} · {g.credit}</figcaption>
+          <figcaption class="stock-caption">{lang === "es" ? g.es : g.en}{g.credit ? ` · ${g.credit}` : ""}</figcaption>
         </figure>
       ))}
     </div>
