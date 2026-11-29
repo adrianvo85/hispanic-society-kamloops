@@ -22,9 +22,8 @@ hero: ""
 gallery: []
 featured: false
 source: cfjc-today
+description_en: |-
+  CFJC Today reported that the Society hosted a celebration at the library on Saturday 5 October 2024 at 10:00 a.m., with events around town every Saturday in October for National Hispanic Heritage Month. The Kamloops Museum also presented the exhibition “The things we carry with us,” developed with the Society, showing culture and traditions of Mexico and Colombia through fabric and fashion.
+description_es: |-
+  CFJC Today informó que la sociedad organizó una celebración en la biblioteca el sábado 5 de octubre de 2024 a las 10:00 a.m., con actividades en la ciudad cada sábado de octubre por el Mes de la Herencia Hispana. El museo también presentó la exhibición “The things we carry with us,” en colaboración con la sociedad, sobre cultura y tradiciones de México y Colombia a través de textiles y moda.
 ---
-
-CFJC Today reported that the Society hosted a celebration at the library on Saturday 5 October 2024 at 10:00 a.m., with events around town every Saturday in October for National Hispanic Heritage Month. The Kamloops Museum also presented the exhibition “The things we carry with us,” developed with the Society, showing culture and traditions of Mexico and Colombia through fabric and fashion.
-
-<!-- ES -->
-CFJC Today informó que la sociedad organizó una celebración en la biblioteca el sábado 5 de octubre de 2024 a las 10:00 a.m., con actividades en la ciudad cada sábado de octubre por el Mes de la Herencia Hispana. El museo también presentó la exhibición “The things we carry with us,” en colaboración con la sociedad, sobre cultura y tradiciones de México y Colombia a través de textiles y moda.
