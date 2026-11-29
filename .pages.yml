@@ -1,4 +1,5 @@
-# Pages CMS configuration
+# Pages CMS configuration (alternative editor).
+# The main editor for board members is the admin panel at https://hskamloops.ca/admin/ (public/admin/config.yml).
 # Open https://app.pagescms.org and sign in with a GitHub account that can edit this repo.
 media:
   input: public/uploads
@@ -43,7 +44,8 @@ content:
       - { name: priceFrom, label: Price from, type: number }
       - { name: hero, label: Hero image, type: image }
       - { name: featured, label: Featured, type: boolean }
-      - { name: body, label: Description, type: rich-text }
+      - { name: description_en, label: Description (EN), type: text }
+      - { name: description_es, label: Description (ES), type: text }
   - name: board
     label: Board
     type: collection
