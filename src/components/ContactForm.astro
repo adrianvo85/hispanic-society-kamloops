@@ -81,7 +81,7 @@ const serviceCategories = [
       {" "}<a href={mailto}>{settings.email}</a>
     </p>
   )}
-  <form class:list={["stack", kind === "artisan" && "form-artisan"]} method="POST" action={pending ? mailto : action} style="margin-top:1rem" data-artisan-form={kind === "artisan" ? "true" : undefined}>
+  <form class:list={["stack", kind === "artisan" && "form-artisan"]} method="POST" action={pending ? mailto : action} style="margin-top:1rem" data-artisan-form={kind === "artisan" ? "true" : undefined} data-form-kind={kind}>
     {kind === "artisan" ? (
       <>
         <label>

@@ -39,6 +39,14 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google tag (gtag.js), GA4 -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-EWE1KREBM2"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-EWE1KREBM2');
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#07090d" />
@@ -61,6 +69,7 @@ const jsonLd = {
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline defer src="/js/hsk-analytics.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

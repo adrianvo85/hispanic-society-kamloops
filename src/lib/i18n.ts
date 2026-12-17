@@ -279,6 +279,7 @@ const en = {
     legal: "Hispanic Society of Kamloops",
     credit: "Built and donated by tresD",
     privacy: "We do not publish personal addresses or family information.",
+    privacyLink: "Privacy",
     explore: "Explore",
     connect: "Connect",
   },
@@ -531,6 +532,7 @@ const en = {
     dance: "Alma Latina, the dance group of the Hispanic Society of Kamloops. Styles, how to join, and how to book a performance.",
     learn: "Fall in love with Latin culture in Kamloops. Language, dance, cooking, and traditions.",
     artisans: "Latino Marketplace of the Hispanic Society of Kamloops. Latin American businesses, artisans and services in the Kamloops, Thompson and Okanagan area.",
+    privacy: "Privacy notice of the Hispanic Society of Kamloops website. Google Analytics, forms, Zeffy and hosting.",
   },
 };
 
@@ -814,6 +816,7 @@ const es: Dict = {
     legal: "Hispanic Society of Kamloops",
     credit: "Sitio construido y donado por tresD",
     privacy: "No publicamos domicilios personales ni información familiar.",
+    privacyLink: "Privacidad",
     explore: "Explora",
     connect: "Conecta",
   },
@@ -1066,6 +1069,7 @@ const es: Dict = {
     dance: "Alma Latina, el grupo de baile de la Sociedad Hispana de Kamloops: estilos, cómo unirte y cómo contratar una presentación.",
     learn: "Enamórate de la cultura latina en Kamloops: idioma, baile, cocina y tradiciones.",
     artisans: "Mercado Latino de la Sociedad Hispana de Kamloops: negocios, artesanos y servicios latinoamericanos en la zona de Kamloops, Thompson y el Okanagan.",
+    privacy: "Aviso de privacidad del sitio de la Sociedad Hispana de Kamloops. Google Analytics, formularios, Zeffy y alojamiento.",
   },
 };
 
